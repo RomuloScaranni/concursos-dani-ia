@@ -1,0 +1,11 @@
+CONCURSOS PARA DANI — BETA 0.9
+O HTML sozinho funciona offline, mas a IA precisa de um servidor HTTPS. Não use Netlify Drop para publicar apenas o HTML se quiser IA. Publique este pacote Web completo por um repositório Git conectado ao Netlify (não o repositório Android). O arquivo netlify.toml define a pasta de funções.
+No Netlify, configure variáveis de ambiente para as funções:
+AI_PROVIDER=gemini (ou openai)
+AI_API_KEY=chave privada obtida em https://aistudio.google.com/apikey ou https://platform.openai.com/api-keys
+AI_MODEL=ID do modelo disponível na sua conta (exemplo Gemini: gemini-3.5-flash-lite; confirme no AI Studio; OpenAI: modelo compatível com Chat Completions e JSON)
+DANI_ACCESS_CODE=crie um código privado forte, diferente da chave
+DANI_ALLOWED_ORIGIN=null (somente se usar APK/WebView ou HTML local; chamadas web no mesmo domínio não precisam de CORS; para outro site, defina a origem HTTPS exata)
+Faça novo deploy. Abra o aplicativo, Início ou Simulados > Configurar conexão com IA. Informe URL HTTPS completa https://SEU-SITE.netlify.app/.netlify/functions/generate e o código privado. Clique Testar conexão real. Não envie sua chave API por WhatsApp, não coloque no GitHub ou no HTML. O código privado é digitado novamente em cada sessão. A chave é usada apenas pelo servidor. Cotas gratuitas dependem da conta e do modelo; não habilite faturamento se quiser evitar cobranças. O plano ChatGPT Go não fornece automaticamente uma chave API. Não há login ChatGPT integrado.
+A geração online envia ao provedor selecionado o conteúdo programático e material de estudo selecionado. Não inclua dados pessoais. A validação estrutural e de similaridade não garante gabarito correto. A geração de aulas amplia tópicos existentes; cobertura integral depende do edital importado.
+APK: substitua app/src/main/assets/index.html no repositório Android, compile pelo GitHub Actions. Configure URL do servidor e código no APK. Ainda não compilado/testado em Android.
