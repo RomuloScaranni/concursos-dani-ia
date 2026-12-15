@@ -13,7 +13,7 @@ exports.handler=async(event)=>{
  const h=Object.fromEntries(Object.entries(event.headers||{}).map(([k,v])=>[k.toLowerCase(),v]));const origin=h.origin||'',allow=process.env.DANI_ALLOWED_ORIGIN||'';
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Access-Control-Allow-Headers':'Content-Type,X-Dani-Access','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin'};
  if(origin&&origin===allow)headers['Access-Control-Allow-Origin']=origin;
- const reply=(statusCode,data)=>({statusCode,headers,body:JSON.stringify(data)});
+ const reply=(statusCode,data)=>({statusCode,headers,body:JSON.stringify({version:'1.2.1',...data})});
  if(event.httpMethod==='OPTIONS')return {statusCode:204,headers,body:''};
  if(event.httpMethod!=='POST')return reply(405,{error:'Método inválido'});
  const s=Buffer.from(process.env.DANI_ACCESS_CODE||''),p=Buffer.from(h['x-dani-access']||'');if(!s.length||s.length!==p.length||!crypto.timingSafeEqual(s,p))return reply(401,{error:'Código de acesso inválido.'});
@@ -32,11 +32,26 @@ exports.handler=async(event)=>{
  const cutoff=new Date().getFullYear()-Number(period);const filtered=sources.filter(x=>!['1','3','5'].includes(period)||!x.year||Number(x.year)>=cutoff);filtered.sort((a,b)=>Number(b.pdf)-Number(a.pdf)||Number(b.year||0)-Number(a.year||0));
  return reply(200,{sources:filtered,text:filtered.length+' fontes de domínios institucionais. Classificação e ano estimados pelo título; confirme antes de importar. '+(calls.some(x=>x.status==='rejected')?'Uma parte da pesquisa falhou.':'') ,queries,entry:''});
  }
+ if(b.action==='pdfdoc'){
+ const url=publicUrl(b.url);if(!url||!official12(url))return reply(400,{error:'PDF fora dos domínios institucionais autorizados.'});
+ const cap=3*1024*1024;const signal=AbortSignal.timeout(18000);let target=url,r;
+ for(let i=0;i<4;i++){
+   if(!publicUrl(target)||!official12(target))return reply(422,{error:'Redirecionamento para domínio não autorizado.'});
+   r=await fetch(target,{redirect:'manual',signal,headers:{Accept:'application/pdf, application/octet-stream;q=0.9'}});
+   if([301,302,303,307,308].includes(r.status)){let next=r.headers.get('location');await r.body?.cancel();if(!next)return reply(422,{error:'Redirecionamento sem destino.'});target=new URL(next,target).href;continue}break;
+ }
+ if(!r?.ok)return reply(422,{error:'Fonte original respondeu HTTP '+(r?.status||'desconhecido')+'.'});
+ if(Number(r.headers.get('content-length')||0)>cap){await r.body?.cancel();return reply(413,{error:'PDF maior que 3 MB para download pelo servidor.'})}
+ if(!r.body)return reply(422,{error:'Fonte sem conteúdo.'});
+ const reader=r.body.getReader();let chunks=[],total=0;try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>cap){await reader.cancel();return reply(413,{error:'PDF maior que 3 MB para download pelo servidor.'})}chunks.push(Buffer.from(value));if(total>=5&&Buffer.concat(chunks, total).subarray(0,5).toString()!=='%PDF-'){await reader.cancel();return reply(422,{error:'A URL aponta para uma página, não para um PDF.'})}}}finally{reader.releaseLock()}
+ const bytes=Buffer.concat(chunks);if(bytes.subarray(0,5).toString()!=='%PDF-')return reply(422,{error:'Arquivo não é PDF.'});
+ return reply(200,{source:url,pdfBase64:bytes.toString('base64')});
+ }
  if(b.action==='fetchdoc'){
  const url=publicUrl(b.url);if(!url||!official12(url))return reply(400,{error:'Importação direta restrita a domínios oficiais reconhecidos. Use importação manual para outras fontes.'});
  // A extração remota não exige que o servidor acesse URLs arbitrárias.
  const j=await api('https://api.tavily.com/extract',tavily,{urls:[url],extract_depth:'advanced',format:'text'},'Tavily',20000);
- const raw=j.results?.[0]?.raw_content;if(typeof raw!=='string'||raw.trim().length<100)return reply(422,{error:'Texto não extraído. Baixe o PDF e use a importação manual.'});
+ const raw=j.results?.[0]?.raw_content;if(typeof raw!=='string'||raw.trim().length<100){const detail=clean(j.failed_results?.[0]?.error||'Sem texto retornado',240);return reply(422,{error:'Tavily não extraiu o documento: '+detail+'. Use o PDF original.'})};
  if(raw.length>500000)return reply(422,{error:'Documento muito extenso. Importe manualmente por partes.'});
  return reply(200,{source:url,raw});
  }
