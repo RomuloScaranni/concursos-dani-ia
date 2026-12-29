@@ -104,6 +104,11 @@ function formatV3(q,c){if(q.source?.startsWith('Inédita • IA'))return {...q,m
 function trainLessonsLegacy(i){let ids=lessons.map((l,j)=>({l,j})).filter(({l,j})=>i!==undefined?j===i:tracks[track].includes(l.d)&&(!filter||l.d===filter)&&(!searchLesson||(l.t+' '+l.theory+' '+l.d).toLowerCase().includes(searchLesson.toLowerCase()))).map(x=>'lesson-'+x.j);let qs=shuffle(bank().filter(q=>ids.includes(q.id))).map(q=>{let a=shuffle(q.a);return {...q,a,c:a.indexOf(q.a[q.c])}});if(qs.length)begin(qs,'study',0);else alert('Nenhuma aula encontrada.');}
 
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let db={history:[],custom:[],edits:[],org:'Petrobras',cargo:'',banca:'Todas',topics:''};try{Object.assign(db,JSON.parse(localStorage.getItem('dani-v1')||'{}'))}catch{}let page='home',run=null,last=null;function save(){try{localStorage.setItem('dani-v1',JSON.stringify(db))}catch{alert('Não foi possível salvar no dispositivo. Exporte seu histórico.')}}function bank(){return [...seed,...db.custom]}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function pct(a,b){return b?Math.round(a/b*100):0}function stats(){let h=db.history.flatMap(s=>s.rows);return {h,ok:h.filter(r=>r.ok).length}}function go(p){if(p==='study')p='home';if(p==='setup'){lessonScope=null;cfg.mode='exam';cfg.ds=studyConfig().ds;cfg.level=studyConfig().level==='Todos'?'Modelo de prova real (aproximação)':studyConfig().level;cfg.banca=bank13(studyConfig().banca);cfg.format=studyConfig().format;cfg.penalty=tf13(cfg)?'1':'0'}page=p;render();window.scrollTo(0,0)}let errorVariantBusy15=false;
+// Compatibilidade de inicialização v1.25.1: helpers usados por camadas posteriores.
+function knownId14(){return db.baseId===undefined||db.baseId===null?'':String(db.baseId)}
+function contestKey14(){const p=typeof active8==='function'?active8():null;return p?'pack:'+p.id:'official:'+knownId14()+':'+String(db.org||'')+':'+String(db.cargo||'')}
+function localOrigin9(){return location.origin}
+function resetSelection14(){lessonScope=null;cfg.mode='study';cfg.penalty='0'}
 async function generateErrorVariants15(){
  if(errorVariantBusy15)return;
  let h=stats().h,map=new Map();
@@ -264,7 +269,7 @@ expandTheory9=async function(){if(aiBusy8||!lesson6)return;let key=contestKey14(
 const lastRender14=render;render=function(){lastRender14();if(page==='progress'||page==='errors'){let a=$('app');a.insertAdjacentHTML('afterbegin',basePicker()+(page==='progress'?`<section><h3>Estudo acumulado</h3><p>${totals14().ok}/${totals14().total} • ${progress14(totals14())}%</p><p class="muted">Histórico anterior à atualização foi preservado no backup, mas não é combinado automaticamente quando não possui identificação do edital.</p></section>`:''))}};
 // Default to a concrete contest on first use; existing selections are preserved.
 if(db.baseId===undefined&&!db.pack8){db.baseId='0';db.org='Petrobras';db.cargo='Análise de Sistemas — Processos de Negócio';db.banca='Cebraspe'}
-if(knownId14()==='0'&&!active8()){if(norm8(db.cargo).includes('ciencia de dados'))db.profile14='dados';db.cargo=profile14()==='dados'?'Ciência de Dados':'Análise de Sistemas — Processos de Negócio'}
+if(knownId14()==='0'&&!active8()){if(norm8(db.cargo).includes('ciencia de dados'))db.profile14='dados';db.cargo=db.profile14==='dados'?'Ciência de Dados':'Análise de Sistemas — Processos de Negócio'}
 resetSelection14();
 
 // Refine Portuguese for the two verified historical references; other editions remain starter outlines.
