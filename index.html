@@ -31,7 +31,7 @@ body.dani-locked>header,body.dani-locked>main,body.dani-locked>nav{visibility:hi
 #dani-login-gate-1104 button{width:100%;padding:13px 16px;border:0;border-radius:11px;background:#6746a5;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
 #dani-login-gate-1104 .dlg-error{min-height:20px;margin:11px 0 0;color:#a42b42;font-size:13px;font-weight:600}
 #dani-login-gate-1104 .dlg-foot{margin-top:18px;color:#8a8296;font-size:11px}
-@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.5</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
+@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.6</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
 const seed=[];function q(d,t,p,a,c,e,x){seed.push({id:'b'+(seed.length+1),d,t,p,a,c,e,x,source:'Questão inédita • banco beta',banca:'Genérica'});}
 q('Português','Concordância','Qual frase está de acordo com a norma-padrão?',['Haviam muitos candidatos.','Fazem dois anos que estudo.','Existem muitas vagas.','Houve muitas inscrições foram feitas.'],2,'Existir concorda com o sujeito. Haver no sentido de existir e fazer indicando tempo são impessoais.','Existem três livros; há três livros.');
 q('Português','Crase','Em qual alternativa a crase está correta?',['Vou à escola.','Vou à pé.','Entreguei à ele.','Começou à estudar.'],0,'A crase ocorre na fusão da preposição a com o artigo feminino a.','Vou ao mercado → vou à escola.');
@@ -262,6 +262,21 @@ function forget14(){remember14('',false);render()}
 function setProvider14(v){db.provider14=v==='openai'?'openai':'gemini';save();render()}
 function accessInput14(){return `<label>Código privado de acesso (não é a chave da IA)</label><input id="access14" type="password" autocomplete="off" value="${esc(aiAccess8)}" oninput="remember14(this.value,$('remember14').checked)"><label><input id="remember14" type="checkbox" ${storedAccess14()?'checked':''} onchange="remember14($('access14').value,this.checked)"> Lembrar neste dispositivo particular</label><p class="muted">O código fica no armazenamento deste navegador quando marcado. Evite em dispositivos compartilhados.</p><button class="alt" onclick="forget14()">Esquecer código salvo</button>`}
 settings9=function(){return `<details class="panel" ${aiAccess8?'':'open'}><summary>Conexão de IA • ${aiAccess8?'código definido':'configurar'}</summary><label>Provedor</label><select onchange="setProvider14(this.value)"><option value="gemini" ${db.provider14!=='openai'?'selected':''}>Servidor atual (Gemini)</option><option value="openai" ${db.provider14==='openai'?'selected':''}>OpenAI API (cobrança separada do Go)</option></select><label>Servidor HTTPS atual (Gemini e pesquisa de editais)</label><input value="${esc(db.aiEndpoint8||localOrigin9())}" onchange="changeEndpoint14(this.value)">${accessInput14()}<button onclick="test9()">Testar conexão</button><p id="connection9"></p><p class="muted">A OpenAI requer chave e modelo configurados no servidor. Não coloque sua chave de API aqui.</p></details><p id="status9" role="status" aria-live="polite"></p>`};
+// Global progress/status helper must exist before the compatibility wrappers below.
+function status9(message){
+  const text = String(message == null ? '' : message);
+  let node = document.getElementById('status9');
+  if (!node) {
+    node = document.createElement('p');
+    node.id = 'status9';
+    node.setAttribute('role', 'status');
+    node.setAttribute('aria-live', 'polite');
+    const app = document.getElementById('app') || document.body;
+    app.prepend(node);
+  }
+  node.textContent = text;
+  node.hidden = !text;
+}
 function changeEndpoint14(v){try{let u=new URL(v);if(u.protocol!=='https:'||u.username||u.password)throw Error();if(u.href!==(db.aiEndpoint8||localOrigin9()))remember14('',false);db.aiEndpoint8=u.href;save();render()}catch{alert('Informe uma URL HTTPS válida.')}}
 // Generate batches of up to three items. Keep successful items and retry only missing ones.
 newQuestions9=async function(fix){if(aiBusy8)return;if(fix&&assessment6&&!assessment6.done){if(!confirm('Descartar teste não corrigido e gerar outro?'))return;assessment6=null;}let key=contestKey14(),disc=lesson6?.d,topic=topicFocus15,partial=[];try{let c=fix?{ds:[disc],qty:fixQty15,level:fixLevel13,banca:studyConfig().banca,format:fixFormat13,mode:'study',penalty:0}:readCfg();if(!fix&&layout15&&!matching15(c))throw Error('Ajuste os filtros para usar a distribuição do edital ou desmarque P1/P2.');if(!c.ds.length||!Number.isInteger(c.qty)||c.qty<1||c.qty>140)throw Error('Selecione disciplinas e quantidade de 1 a 140.');if(!fix&&c.qty>30&&!confirm('Gerar '+c.qty+' questões novas pode consumir várias chamadas de IA. Continuar?'))return;if(!aiAccess8)throw Error('Informe o código de acesso em Conexão de IA.');let mods=scope9(c.ds);if(mods.length!==c.ds.length||mods.some(m=>!m.topics.length))throw Error('Há disciplinas sem conteúdo do edital.');c.format=tf13(c)?'tf':count13(c)===4?'multi4':'multi';if(c.format!=='tf')c.penalty=0;aiBusy8=true;let existing=bank(),out=partial,order=shuffle(mods),slot=0,allocation=fix?new Map([[disc,c.qty]]):allocation15(c,order);while(out.length<c.qty){let m=order.find(m=>allocation.get(m.d)>0);if(!m)throw Error("Distribuição incompleta de questões.");let specific={...c,ds:[m.d],level:target13(c,slot)},need=Math.min(3,allocation.get(m.d),c.qty-out.length),topics=shuffle(m.topics).slice(0,Math.min(3,m.topics.length)),scope=[{d:m.d,topics}],count=0,lastError;for(let attempt=0;attempt<3&&count<need;attempt++){let n=attempt===2?1:need-count;try{status9('IA: '+out.length+'/'+c.qty+' • '+m.d+' • lote de '+n);let data=await request9(prompt13(specific,scope,[...existing,...out],n,fix)+(lastError?'\nCorrija: '+lastError.message:''));if(data?.kind!=='questions'||!Array.isArray(data.questions))throw Error('Resposta sem questões.');let validBatch=0;for(let raw of data.questions.slice(0,n)){try{let one=bindScope131({kind:'questions',questions:[raw]},scope,m),q=validateOld13(one,[m],[...existing,...out],specific,1)[0];out.push({...qualityCheck13(q,specific),contest14:key});count++;validBatch++;if(count>=need||out.length>=c.qty)break}catch(e){lastError=e}}if(!validBatch)throw lastError||Error('Nenhuma questão válida.')}catch(e){lastError=e;if(/429|limite de uso|401|403|créditos/i.test(e.message))throw e}if(key!==contestKey14()||(fix?(page!=='lesson'||lesson6?.d!==disc||topicFocus15!==topic||fixQty15!==c.qty):page!=='setup'))throw Error('Você mudou de edital ou tela.');}if(!count)throw Error(out.length+'/'+c.qty+' questões aceitas. '+lastError?.message);allocation.set(m.d,allocation.get(m.d)-count);slot++}let p=active8();if(p)p.questions.push(...out);else db.custom.push(...out);save();partial=[];if(fix){lesson6=courseGroups().find(m=>m.d===disc);lesson6.contest14=key;startAssessment6(out)}else{cfg=c;begin(sectionOrder15(out,c),c.mode,+c.penalty)}}catch(e){status9(e.message);alert('Não foi possível gerar: '+e.message)}finally{aiBusy8=false}};
@@ -797,7 +812,7 @@ Não invente lei, artigo, jurisprudência ou fonte. Se houver dúvida de atualiz
   // A disponibilidade é verificada somente quando a pessoa solicita uma operação de IA.
 })();
 
-cfg.mode="exam";render();
+// Inicialização adiada até todos os módulos e compatibilizadores estarem definidos.
 /* CORREÇÃO 1.8.0 — catálogo completo de 24 ênfases Petrobras 2021.
    A lista e os roteiros resumidos foram conferidos com o Anexo I e Anexo III do edital Cebraspe.
    As ênfases 6 e 7 preservam o material didático já preparado; as outras 22 recebem três blocos
@@ -1196,5 +1211,63 @@ window.refreshSharedCatalog22=refreshSharedCatalog22;
 window.deleteSharedPack22=deleteSharedPack22;
 window.addEventListener('load',()=>setTimeout(()=>refreshSharedCatalog22(true),900));
 
+
+
+// Resolve catalogues for the Petrobras profiles and the historical exam packs.
+function catalog14(baseId, profile){
+  const id = String(baseId == null ? '' : baseId);
+  if (id === '0') {
+    const pid = String(profile || 'processos');
+    const mapped = pid === 'dados' ? '7' : pid === 'processos' ? '6' : pid;
+    const existing = (typeof petrobrasProfiles18 !== 'undefined' ? petrobrasProfiles18 : []).find(x => String(x.id) === mapped);
+    if (existing) return existing.blocks.map(b => ({
+      d: b.title,
+      topics: (b.topics || []).map(t => ({...t}))
+    }));
+    const custom = mapped === '7' ? [
+      {d:'Ciência de Dados — Fundamentos e programação', topics:[
+        {t:'Estatística e probabilidade',theory:'Estatística descritiva, probabilidade, distribuições, estimação e testes de hipóteses.'},
+        {t:'Programação e estruturas de dados',theory:'Python, estruturas de dados, algoritmos, orientação a objetos e boas práticas.'},
+        {t:'Banco de dados e SQL',theory:'Modelagem relacional, SQL, bancos NoSQL, transações e qualidade de dados.'}
+      ]},
+      {d:'Ciência de Dados — Engenharia e análise',topics:[
+        {t:'Preparação e exploração de dados',theory:'Coleta, limpeza, transformação, integração, análise exploratória e visualização.'},
+        {t:'Aprendizado de máquina',theory:'Aprendizado supervisionado e não supervisionado, validação, métricas e overfitting.'},
+        {t:'Big Data e arquitetura',theory:'Processamento distribuído, pipelines, data lakes, data warehouses e governança.'}
+      ]},
+      {d:'Ciência de Dados — Modelagem e aplicação',topics:[
+        {t:'Modelos preditivos',theory:'Regressão, classificação, árvores, ensembles e avaliação de modelos.'},
+        {t:'Séries temporais e otimização',theory:'Tendência, sazonalidade, previsão, otimização e análise de cenários.'},
+        {t:'Ética, segurança e governança',theory:'Privacidade, segurança, vieses, explicabilidade e governança de dados.'}
+      ]}
+    ] : [
+      {d:'Processos de Negócio — Modelagem e gestão',topics:[
+        {t:'Gestão de processos de negócio',theory:'Cadeia de valor, ciclo de vida de processos, indicadores e melhoria contínua.'},
+        {t:'BPMN e modelagem de processos',theory:'Eventos, atividades, gateways, pools, lanes e documentação de processos.'},
+        {t:'Análise e redesenho de processos',theory:'Diagnóstico, gargalos, causas-raiz, redesenho e gestão da mudança.'}
+      ]},
+      {d:'Processos de Negócio — Sistemas e requisitos',topics:[
+        {t:'Engenharia de requisitos',theory:'Elicitação, análise, especificação, validação e rastreabilidade de requisitos.'},
+        {t:'Análise de sistemas',theory:'Modelagem de dados, processos, casos de uso, arquitetura e integração.'},
+        {t:'Bancos de dados e SQL',theory:'Modelo relacional, normalização, consultas, transações e integridade.'}
+      ]},
+      {d:'Processos de Negócio — Projetos e tecnologia',topics:[
+        {t:'Gestão de projetos e métodos ágeis',theory:'Escopo, cronograma, riscos, Scrum, Kanban e entrega de valor.'},
+        {t:'Governança e segurança da informação',theory:'Governança de TI, controles, gestão de riscos e segurança.'},
+        {t:'Qualidade e melhoria contínua',theory:'Métricas, auditoria, qualidade de software e melhoria de processos.'}
+      ]}
+    ];
+    return custom;
+  }
+  const source = (typeof officialSets !== 'undefined' ? officialSets : [])[Number(id)];
+  if (source && Array.isArray(source.modules)) return source.modules;
+  const all = [...(typeof seed !== 'undefined' ? seed : []), ...(typeof moduleExtra7 !== 'undefined' ? moduleExtra7 : []), ...(typeof lessons !== 'undefined' ? lessons : [])];
+  const grouped = [...new Set(all.map(x => x.d).filter(Boolean))];
+  return grouped.map(d => ({d, topics:[...new Set(all.filter(x => x.d === d).map(x => x.t).filter(Boolean))].map(t => ({t, theory: all.find(x => x.d === d && x.t === t)?.e || ''}))}));
+}
+
+// Inicialização única após declarar todos os recursos do aplicativo.
+cfg.mode = 'exam';
+render();
 </script></body></html>
 
