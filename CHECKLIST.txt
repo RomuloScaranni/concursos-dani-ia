@@ -1,0 +1,17 @@
+CHECKLIST — PUBLICAÇÃO CLOUDFLARE
+
+[ ] Usar a branch existente cloudflare-migration.
+[ ] Enviar o conteúdo do ZIP para a raiz da branch.
+[ ] Excluir netlify.toml, netlify/, discove.cjs e migração-cloudflare vazio.
+[ ] Criar D1 concursos-dani-db.
+[ ] Executar schema.sql no Console D1.
+[ ] Vincular D1 ao Pages com binding DB.
+[ ] Criar Pages conectado ao GitHub, branch cloudflare-migration, build vazio, output ".".
+[ ] Configurar GEMINI_MODEL.
+[ ] Criar Secrets GEMINI_API_KEY, TAVILY_API_KEY e RATE_LIMIT_SALT.
+[ ] Configurar os limites globais/per-aparelho/per-IP.
+[ ] Publicar e testar /api/health.
+[ ] Testar pesquisa de edital e importação de PDF.
+[ ] Testar geração de 3–5 questões.
+[ ] Testar aprofundamento de resposta no resultado do simulado.
+[ ] Só depois atualizar o repositório Android com a URL pages.dev real.

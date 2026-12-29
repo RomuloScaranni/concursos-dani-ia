@@ -1,0 +1,611 @@
+{
+  "kind": "plan",
+  "title": "Receita Federal 2026/2027 — Auditor-Fiscal • FGV",
+  "org": "Receita Federal do Brasil",
+  "cargo": "Auditor-Fiscal da Receita Federal do Brasil",
+  "bank": "FGV",
+  "format": "multi",
+  "source": "Edital nº 1/2026 RFB, publicado no DOU em 18/12/2026",
+  "sourceUrl": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-receita-federal-publica-edital-de-concurso-para-a-carreira-tributaria-e-aduaneira/edital.pdf/@@download/file",
+  "blueprint": {
+    "type": "official-weighted-multiple-choice",
+    "bank": "FGV",
+    "total": 140,
+    "p1": 60,
+    "p2": 80,
+    "basic": [
+      "Língua Portuguesa",
+      "Língua Inglesa",
+      "Raciocínio Lógico-Matemático e Estatística",
+      "Direito Constitucional",
+      "Direito Administrativo",
+      "Economia e Finanças Públicas",
+      "Administração Geral e Pública",
+      "Fluência em Dados"
+    ],
+    "specific": [
+      "Contabilidade Geral e Avançada",
+      "Auditoria",
+      "Direito Tributário",
+      "Direito Previdenciário",
+      "Legislação Tributária",
+      "Comércio Internacional",
+      "Legislação Aduaneira"
+    ],
+    "quotas": {
+      "Língua Portuguesa": 10,
+      "Língua Inglesa": 6,
+      "Raciocínio Lógico-Matemático e Estatística": 6,
+      "Direito Constitucional": 8,
+      "Direito Administrativo": 8,
+      "Economia e Finanças Públicas": 6,
+      "Administração Geral e Pública": 6,
+      "Fluência em Dados": 10,
+      "Contabilidade Geral e Avançada": 12,
+      "Auditoria": 10,
+      "Direito Tributário": 12,
+      "Direito Previdenciário": 10,
+      "Legislação Tributária": 12,
+      "Comércio Internacional": 12,
+      "Legislação Aduaneira": 12
+    },
+    "weights": {
+      "basic": 1,
+      "specific": 2
+    },
+    "minutesP1": 240,
+    "minutesP2": 240,
+    "minimums": {
+      "basicPercent": 50,
+      "specificPercent": 50,
+      "noZeroDiscipline": true
+    }
+  },
+  "modules": [
+    {
+      "d": "Língua Portuguesa",
+      "topics": [
+        {
+          "t": "Compreensão e interpretação de textos",
+          "ref": "Língua Portuguesa",
+          "theory": "A interpretação exige identificar tema, tese, finalidade, informações explícitas e inferências autorizadas pelo texto. Na FGV, a alternativa correta costuma respeitar o conjunto do texto, e não apenas uma frase isolada. Diferencie informação expressa, pressuposto e inferência: a inferência deve decorrer de pistas linguísticas verificáveis, sem acrescentar opinião pessoal.",
+          "trap": "Confundir uma conclusão plausível no mundo real com uma conclusão efetivamente autorizada pelo texto."
+        },
+        {
+          "t": "Tipologia, gêneros e organização textual",
+          "ref": "Língua Portuguesa",
+          "theory": "Narração organiza acontecimentos no tempo; descrição apresenta características; exposição explica; argumentação defende uma tese; injunção orienta uma ação. Gênero textual é a forma social de circulação, como notícia, parecer, relatório ou artigo. Um texto pode combinar tipologias, embora uma delas predomine conforme a finalidade comunicativa.",
+          "trap": "Tratar gênero e tipologia como sinônimos ou presumir que todo texto pertence exclusivamente a uma tipologia."
+        },
+        {
+          "t": "Coerência, coesão e progressão das ideias",
+          "ref": "Língua Portuguesa",
+          "theory": "Coerência diz respeito à compatibilidade global das ideias; coesão, aos mecanismos linguísticos que conectam partes do texto. Referenciação, substituição, repetição e conectores organizam a continuidade temática. A troca de um conectivo pode alterar causa, concessão, conclusão, oposição ou condição e, portanto, mudar a relação lógica entre enunciados.",
+          "trap": "Supor que conectores próximos são intercambiáveis: 'embora', 'porque', 'portanto' e 'contudo' expressam relações diferentes."
+        },
+        {
+          "t": "Semântica, morfologia e sintaxe em contexto",
+          "ref": "Língua Portuguesa",
+          "theory": "O sentido de uma palavra depende do contexto e pode envolver sinonímia, antonímia, polissemia e sentido figurado. Classes gramaticais devem ser reconhecidas pela função que exercem no enunciado. Na sintaxe, identifique relações entre termos, orações coordenadas e subordinadas, concordância, regência e colocação pronominal.",
+          "trap": "Classificar uma palavra isoladamente sem considerar a função que ela exerce naquela frase."
+        },
+        {
+          "t": "Ortografia, acentuação, crase, pontuação e reescrita",
+          "ref": "Língua Portuguesa",
+          "theory": "A norma-padrão abrange grafia, acentuação, emprego da crase e pontuação. A reescrita deve preservar sentido, relações sintáticas, paralelismo e correção. A crase depende da fusão da preposição 'a' com artigo ou pronome iniciado por 'a'; a pontuação pode alterar escopo, ênfase e interpretação.",
+          "trap": "Achar que uma frase reescrita está correta apenas porque parece mais fluida; é preciso preservar o sentido e a estrutura exigida."
+        }
+      ]
+    },
+    {
+      "d": "Língua Inglesa",
+      "topics": [
+        {
+          "t": "Compreensão global e finalidade do texto",
+          "ref": "Língua Inglesa",
+          "theory": "A leitura para prova começa pela identificação do assunto, propósito comunicativo, público-alvo e ideia central. Títulos, subtítulos, conectores e frases iniciais ajudam a localizar a estrutura argumentativa. Não é necessário traduzir cada palavra: a compreensão global resulta da relação entre as partes e do contexto.",
+          "trap": "Traduzir palavra por palavra e perder o sentido global ou escolher alternativa baseada em conhecimento externo ao texto."
+        },
+        {
+          "t": "Informações explícitas, inferências e relações",
+          "ref": "Língua Inglesa",
+          "theory": "Informações explícitas aparecem diretamente no texto; inferências são conclusões sustentadas por pistas. Compare afirmações, identifique causa e consequência, contraste, condição, concessão e sequência temporal. Observe pronomes e expressões referenciais para saber a que elemento o texto se refere.",
+          "trap": "Confundir uma inferência autorizada com uma suposição que o texto não permite."
+        },
+        {
+          "t": "Vocabulário e estruturas gramaticais contextualizadas",
+          "ref": "Língua Inglesa",
+          "theory": "Tempos verbais, modal verbs, pronomes, conectores, voz passiva e formação de palavras devem ser interpretados conforme o contexto. Prefixos e sufixos podem ajudar a deduzir significado. A função de uma estrutura gramatical importa mais do que decorar traduções isoladas.",
+          "trap": "Atribuir sempre o mesmo significado a um modal ou conector, ignorando o contexto e a intenção do autor."
+        }
+      ]
+    },
+    {
+      "d": "Raciocínio Lógico-Matemático e Estatística",
+      "topics": [
+        {
+          "t": "Lógica proposicional, conectivos e equivalências",
+          "ref": "Raciocínio Lógico-Matemático e Estatística",
+          "theory": "Proposição é uma sentença declarativa que pode ser verdadeira ou falsa. Negação, conjunção, disjunção, condicional e bicondicional seguem regras próprias. A condicional p→q só é falsa quando p é verdadeira e q é falsa. Equivalências e leis de De Morgan simplificam expressões e argumentos.",
+          "trap": "Negar uma condicional como se fosse apenas negar o consequente; a negação de p→q é p e não q."
+        },
+        {
+          "t": "Conjuntos, números, porcentagem e proporcionalidade",
+          "ref": "Raciocínio Lógico-Matemático e Estatística",
+          "theory": "Operações com conjuntos incluem união, interseção, diferença e complemento. Problemas numéricos exigem domínio de inteiros, racionais e reais, porcentagem, juros e razão. Grandezas diretamente proporcionais variam no mesmo sentido; inversamente proporcionais variam em sentidos opostos, mantendo constante o produto apropriado.",
+          "trap": "Somar percentuais sucessivos como se incidissem sempre sobre a mesma base; em juros compostos, a base muda a cada período."
+        },
+        {
+          "t": "Raciocínio analítico e relações arbitrárias",
+          "ref": "Raciocínio Lógico-Matemático e Estatística",
+          "theory": "Questões de ordenação, associação e relações entre pessoas, lugares, objetos ou eventos exigem traduzir condições em tabelas, diagramas ou restrições. Separe dados obrigatórios de hipóteses. Teste cada possibilidade e descarte configurações incompatíveis, evitando conclusões que não decorrem das premissas.",
+          "trap": "Assumir que uma condição não mencionada é verdadeira ou esquecer que uma restrição pode ser apenas suficiente, não necessária."
+        },
+        {
+          "t": "Geometria, medidas e plano cartesiano",
+          "ref": "Raciocínio Lógico-Matemático e Estatística",
+          "theory": "Área, perímetro, volume, ângulos, triângulos e polígonos exigem selecionar a fórmula adequada e conferir unidades. No plano cartesiano, coordenadas localizam pontos e a distância entre eles pode ser calculada por relações geométricas. Desenhos ajudam, mas não substituem as condições do enunciado.",
+          "trap": "Confundir área com perímetro, ou aplicar fórmula de figura sem verificar se as medidas e hipóteses correspondem."
+        },
+        {
+          "t": "Estatística descritiva, probabilidade e inferência",
+          "ref": "Raciocínio Lógico-Matemático e Estatística",
+          "theory": "Média, mediana e moda descrevem tendências centrais; variância e desvio-padrão medem dispersão. Probabilidade condicional depende da informação já conhecida; independência significa que a ocorrência de um evento não altera a probabilidade do outro. Inferência usa amostras para estimar parâmetros e testar hipóteses.",
+          "trap": "Confundir correlação com causalidade, ou interpretar valor-p como probabilidade de a hipótese nula ser verdadeira."
+        }
+      ]
+    },
+    {
+      "d": "Direito Constitucional",
+      "topics": [
+        {
+          "t": "Teoria do Estado e teoria geral da Constituição",
+          "ref": "Direito Constitucional",
+          "theory": "Estude Estado, soberania, povo, território, governo e formas de Estado. A Constituição organiza o poder, estabelece direitos e limita a atuação estatal. Classificações constitucionais e métodos de interpretação ajudam a compreender hierarquia, unidade, força normativa e solução de conflitos constitucionais.",
+          "trap": "Tratar conceitos doutrinários como se fossem texto literal da Constituição ou confundir forma de Estado com forma de governo."
+        },
+        {
+          "t": "Normas constitucionais, eficácia e poder constituinte",
+          "ref": "Direito Constitucional",
+          "theory": "Normas de eficácia plena produzem seus efeitos essenciais diretamente; as contidas admitem restrição nos termos constitucionais; as limitadas dependem de integração normativa para plena eficácia. Poder constituinte originário inaugura ordem jurídica; o derivado atua sob limites constitucionais.",
+          "trap": "Afirmar que toda norma constitucional depende de lei para produzir efeitos ou que o poder reformador é ilimitado."
+        },
+        {
+          "t": "Princípios fundamentais, direitos e garantias",
+          "ref": "Direito Constitucional",
+          "theory": "Os princípios fundamentais estruturam a República e orientam a interpretação constitucional. Direitos e garantias fundamentais incluem direitos individuais, coletivos, sociais, nacionalidade, direitos políticos e partidos. A análise deve considerar titularidade, âmbito de proteção, restrições e colisões de direitos.",
+          "trap": "Confundir direito com garantia ou presumir que direitos fundamentais não admitem qualquer restrição."
+        },
+        {
+          "t": "Organização político-administrativa e Administração Pública",
+          "ref": "Direito Constitucional",
+          "theory": "A Federação brasileira compreende União, Estados, Distrito Federal e Municípios, entes autônomos. A repartição de competências define atribuições legislativas e materiais. O art. 37 estabelece princípios e regras gerais da Administração Pública e o regime constitucional dos servidores.",
+          "trap": "Confundir autonomia dos entes federativos com soberania ou atribuir competência a ente diverso do previsto na Constituição."
+        },
+        {
+          "t": "Poderes, controle de constitucionalidade e funções essenciais",
+          "ref": "Direito Constitucional",
+          "theory": "Estude funções e competências dos Poderes Legislativo, Executivo e Judiciário, processo legislativo, fiscalização contábil e financeira, STF, STJ e Justiça Federal. Controle difuso e concentrado possuem legitimidade, procedimento e efeitos distintos. Ministério Público, Advocacia Pública, advocacia e Defensoria são funções essenciais à Justiça.",
+          "trap": "Presumir que qualquer conflito envolvendo União e Estado vai automaticamente ao STF, sem examinar o conflito federativo qualificado."
+        }
+      ]
+    },
+    {
+      "d": "Direito Administrativo",
+      "topics": [
+        {
+          "t": "Princípios e poderes administrativos",
+          "ref": "Direito Administrativo",
+          "theory": "A Administração atua vinculada à legalidade, impessoalidade, moralidade, publicidade e eficiência. Poder hierárquico organiza e distribui funções; disciplinar apura infrações; regulamentar detalha a execução da lei; polícia condiciona direitos em favor do interesse público, dentro dos limites legais.",
+          "trap": "Confundir poder regulamentar com poder de criar obrigações primárias sem fundamento legal."
+        },
+        {
+          "t": "Atos administrativos e controle",
+          "ref": "Direito Administrativo",
+          "theory": "Ato administrativo é manifestação unilateral da Administração sob regime de direito público. Elementos tradicionais incluem competência, finalidade, forma, motivo e objeto. Anulação corrige ilegalidade; revogação retira ato válido por conveniência e oportunidade; convalidação sana vícios sanáveis, quando juridicamente possível.",
+          "trap": "Afirmar que a Administração pode revogar ato ilegal ou que o Judiciário substitui livremente o mérito administrativo."
+        },
+        {
+          "t": "Organização administrativa e entidades",
+          "ref": "Direito Administrativo",
+          "theory": "Administração direta reúne órgãos dos entes políticos. Administração indireta inclui autarquias, fundações públicas, empresas públicas e sociedades de economia mista. Descentralização cria ou utiliza outra pessoa jurídica; desconcentração distribui competências dentro da mesma pessoa jurídica. Consórcios públicos seguem a Lei 11.107/2005.",
+          "trap": "Confundir órgão sem personalidade jurídica com entidade administrativa dotada de personalidade própria."
+        },
+        {
+          "t": "Servidores públicos e Lei 8.112/1990",
+          "ref": "Direito Administrativo",
+          "theory": "A Lei 8.112 disciplina o regime jurídico dos servidores civis federais: provimento, vacância, remoção, redistribuição, direitos, vantagens, licenças, afastamentos, deveres, proibições, responsabilidades e penalidades. O processo disciplinar observa competência, contraditório, ampla defesa e regras procedimentais.",
+          "trap": "Tratar remoção e redistribuição como sinônimos ou confundir vencimento básico com remuneração."
+        },
+        {
+          "t": "Processo administrativo, controle e responsabilidade estatal",
+          "ref": "Direito Administrativo",
+          "theory": "A Lei 9.784/1999 estabelece normas do processo administrativo federal, com motivação, finalidade, razoabilidade, proporcionalidade, contraditório e segurança jurídica. O controle pode ser administrativo, judicial e legislativo. A responsabilidade extracontratual do Estado exige análise do dano, conduta e nexo causal.",
+          "trap": "Supor que responsabilidade objetiva elimina a necessidade de dano e nexo causal."
+        },
+        {
+          "t": "Improbidade, licitações, serviços, bens e transparência",
+          "ref": "Direito Administrativo",
+          "theory": "A Lei 8.429/1992, com suas alterações, exige enquadramento legal da conduta. A Lei 14.133/2021 disciplina licitações e contratos. Serviços públicos podem ser delegados por concessão ou permissão; bens públicos têm regime próprio. LGPD e LAI equilibram proteção de dados, transparência e hipóteses legais de sigilo.",
+          "trap": "Aplicar conceitos antigos da Lei 8.666/1993 como se fossem a regra geral vigente ou confundir publicidade com acesso irrestrito a dados pessoais."
+        }
+      ]
+    },
+    {
+      "d": "Economia e Finanças Públicas",
+      "topics": [
+        {
+          "t": "Fundamentos microeconômicos, demanda e oferta",
+          "ref": "Economia e Finanças Públicas",
+          "theory": "Microeconomia analisa escolhas de consumidores e produtores e a formação de preços. A demanda relaciona preço e quantidade demandada, mantidos os demais fatores; a oferta relaciona preço e quantidade ofertada. Mudanças de renda, preferências, custos e tecnologia deslocam curvas, enquanto alteração do preço do próprio bem gera movimento ao longo da curva.",
+          "trap": "Confundir deslocamento da curva com movimento ao longo da curva."
+        },
+        {
+          "t": "Consumidor, produção, custos e estruturas de mercado",
+          "ref": "Economia e Finanças Públicas",
+          "theory": "A teoria do consumidor estuda restrição orçamentária, preferências, utilidade e escolhas. A teoria da produção relaciona fatores, produtividade e custos. Concorrência perfeita, monopólio, monopsônio e oligopólio diferem quanto ao poder de mercado e à formação de preços.",
+          "trap": "Aplicar conclusões de concorrência perfeita a mercados com poder de mercado ou barreiras à entrada."
+        },
+        {
+          "t": "Macroeconomia, contas nacionais e setor externo",
+          "ref": "Economia e Finanças Públicas",
+          "theory": "Contas nacionais medem produto, renda e despesa; consumo, investimento, gasto público e setor externo compõem a demanda agregada. Balanço de pagamentos registra transações entre residentes e não residentes. Inflação, câmbio e regimes cambiais influenciam decisões econômicas.",
+          "trap": "Somar transferências como se fossem produção corrente ou confundir saldo comercial com saldo em transações correntes."
+        },
+        {
+          "t": "Moeda, políticas monetária e fiscal e ciclos",
+          "ref": "Economia e Finanças Públicas",
+          "theory": "Política monetária utiliza juros, operações de mercado aberto, compulsórios e redesconto para influenciar liquidez e inflação. Política fiscal atua por receitas e despesas públicas. O modelo IS-LM representa relações entre mercado de bens e mercado monetário; ciclos econômicos envolvem expansão e contração da atividade.",
+          "trap": "Confundir instrumento monetário com instrumento fiscal ou ignorar defasagens e canais de transmissão."
+        },
+        {
+          "t": "Finanças públicas e sustentabilidade fiscal",
+          "ref": "Economia e Finanças Públicas",
+          "theory": "O Estado exerce funções alocativa, distributiva e estabilizadora. Receitas públicas podem ser tributárias e não tributárias; despesas financiam políticas e serviços. Resultado primário exclui juros nominais; resultado nominal considera o conjunto fiscal conforme metodologia aplicável. Regras fiscais buscam sustentabilidade e previsibilidade.",
+          "trap": "Confundir receita pública com ingresso extraorçamentário ou resultado primário com resultado nominal."
+        }
+      ]
+    },
+    {
+      "d": "Administração Geral e Pública",
+      "topics": [
+        {
+          "t": "Teorias da Administração e funções gerenciais",
+          "ref": "Administração Geral e Pública",
+          "theory": "As abordagens clássica, burocrática, relações humanas, sistêmica e contingencial explicam diferentes dimensões das organizações. Planejamento define objetivos; organização distribui recursos e responsabilidades; direção mobiliza pessoas; controle compara resultados e padrões.",
+          "trap": "Achar que uma teoria substitui integralmente as demais ou confundir planejamento estratégico, tático e operacional."
+        },
+        {
+          "t": "Comportamento organizacional e gestão de pessoas",
+          "ref": "Administração Geral e Pública",
+          "theory": "Cultura, liderança, comunicação e trabalho em equipe afetam desempenho. Gestão de pessoas envolve planejamento da força de trabalho, gestão por competências, avaliação de desempenho e desenvolvimento. A análise deve distinguir motivação, clima, cultura e estrutura formal.",
+          "trap": "Tratar clima organizacional e cultura como conceitos idênticos ou supor que existe um único estilo de liderança eficaz em qualquer contexto."
+        },
+        {
+          "t": "Gestão por resultados, processos e riscos",
+          "ref": "Administração Geral e Pública",
+          "theory": "Gestão por resultados transforma objetivos em metas e indicadores. Gestão de processos mapeia atividades, entradas, saídas, responsáveis e oportunidades de melhoria. Gestão de riscos identifica eventos, estima probabilidade e impacto e define respostas e monitoramento.",
+          "trap": "Confundir indicador de esforço com indicador de resultado ou considerar risco apenas como evento negativo sem avaliar probabilidade e impacto."
+        },
+        {
+          "t": "Governança pública, transparência e governo digital",
+          "ref": "Administração Geral e Pública",
+          "theory": "Governança pública envolve avaliar, direcionar e monitorar; seus mecanismos incluem liderança, estratégia e controle. Transparência, accountability e participação social fortalecem legitimidade. Governo digital busca simplificar serviços, integrar canais, melhorar experiência do usuário e incorporar tecnologia com responsabilidade.",
+          "trap": "Confundir governança com gestão operacional ou supor que digitalizar um processo ruim, sem redesenhá-lo, gera automaticamente eficiência."
+        }
+      ]
+    },
+    {
+      "d": "Fluência em Dados",
+      "topics": [
+        {
+          "t": "Fundamentos, atributos, métricas e transformação de dados",
+          "ref": "Fluência em Dados",
+          "theory": "Dados são representações de fatos que precisam de contexto para gerar informação. Atributos descrevem características; métricas quantificam dimensões; transformação inclui limpeza, padronização, integração e enriquecimento. A qualidade depende de adequação ao uso, completude, consistência, atualidade e validade.",
+          "trap": "Confundir volume de dados com qualidade ou assumir que um dado ausente equivale a zero."
+        },
+        {
+          "t": "Analytics, agrupamentos, tendências e projeções",
+          "ref": "Fluência em Dados",
+          "theory": "Analytics transforma dados em análises descritivas, diagnósticas, preditivas e prescritivas. Agrupamentos identificam padrões de semelhança; tendências mostram comportamento ao longo do tempo; projeções dependem de hipóteses e validação. Separar treino e teste reduz risco de avaliar modelo com dados já conhecidos.",
+          "trap": "Interpretar projeção como certeza ou confundir associação estatística com relação causal."
+        },
+        {
+          "t": "Visualização de dados, Microsoft Fabric e bibliotecas",
+          "ref": "Fluência em Dados",
+          "theory": "Visualização deve comunicar comparação, distribuição, composição ou evolução sem distorcer escalas. Microsoft Fabric integra experiências de engenharia, ciência e análise de dados. Bibliotecas em Python, R e JavaScript ajudam a construir gráficos, mas a escolha depende do público, volume e finalidade.",
+          "trap": "Usar gráfico inadequado, eixo truncado ou excesso de elementos que distorçam a mensagem."
+        },
+        {
+          "t": "Governança, papéis e qualidade de dados",
+          "ref": "Fluência em Dados",
+          "theory": "Governança define políticas, papéis, responsabilidades, acesso, classificação, ciclo de vida e prestação de contas. Modelos centralizado, compartilhado e federado distribuem autoridade de formas diferentes. Qualidade avalia dimensões como precisão, completude, consistência, unicidade, validade e tempestividade.",
+          "trap": "Confundir governança com simples armazenamento ou presumir que a responsabilidade pela qualidade pertence apenas à equipe de TI."
+        },
+        {
+          "t": "Versionamento, SQL, Python, R e bancos de dados",
+          "ref": "Fluência em Dados",
+          "theory": "Versionamento registra mudanças e permite colaboração, rastreabilidade e reversão. SQL consulta e manipula dados relacionais; Python e R apoiam análise e automação. Bancos relacionais usam estruturas e relações; NoSQL contempla modelos documentais, chave-valor, colunares e grafos. Modelagem define entidades, atributos e relacionamentos.",
+          "trap": "Confundir linguagem SQL com sistema gerenciador de banco ou ignorar integridade e normalização ao modelar dados."
+        },
+        {
+          "t": "Big Data, nuvem, ciência de dados e inteligência artificial",
+          "ref": "Fluência em Dados",
+          "theory": "Big Data envolve volume, velocidade, variedade e desafios de processamento. Computação em nuvem oferece recursos sob demanda. Ciência de dados percorre definição do problema, coleta, preparação, modelagem, avaliação e implantação. IA generativa usa modelos probabilísticos; exige validação humana, proteção de dados, mitigação de vieses e segurança.",
+          "trap": "Tratar saída de LLM como fato verificado ou inserir dados sigilosos em ferramentas sem autorização e controles."
+        }
+      ]
+    },
+    {
+      "d": "Contabilidade Geral e Avançada",
+      "topics": [
+        {
+          "t": "Estrutura conceitual e equação patrimonial",
+          "ref": "Contabilidade Geral e Avançada",
+          "theory": "A estrutura conceitual define objetivo, usuários e características da informação contábil. Ativo representa recurso econômico presente controlado pela entidade; passivo, obrigação presente; patrimônio líquido é o interesse residual. A equação fundamental relaciona ativo, passivo e patrimônio líquido.",
+          "trap": "Confundir patrimônio da pessoa jurídica com patrimônio pessoal dos sócios ou tratar todo desembolso como despesa."
+        },
+        {
+          "t": "Ativos, passivos e patrimônio líquido",
+          "ref": "Contabilidade Geral e Avançada",
+          "theory": "Ativos e passivos são reconhecidos, classificados, mensurados e evidenciados conforme normas aplicáveis. Patrimônio líquido inclui capital social, reservas, ajustes de avaliação patrimonial, ações em tesouraria e prejuízos acumulados. A mensuração pode envolver custo, valor justo ou valor presente.",
+          "trap": "Classificar um item apenas pela intenção de gestão sem observar critérios de reconhecimento e classificação contábil."
+        },
+        {
+          "t": "Escrituração, partidas dobradas, livros e balancete",
+          "ref": "Contabilidade Geral e Avançada",
+          "theory": "Cada fato contábil é registrado por partidas dobradas, com débitos e créditos de igual valor. Livros e SPED Contábil apoiam escrituração e fiscalização. Balancete verifica saldos e auxilia a identificação de inconsistências, mas não prova sozinho que todos os registros estejam corretos.",
+          "trap": "Supor que balancete equilibrado garante ausência de erros; lançamentos omitidos ou em contas erradas podem manter igualdade."
+        },
+        {
+          "t": "Instrumentos financeiros, provisões e participações",
+          "ref": "Contabilidade Geral e Avançada",
+          "theory": "Instrumentos financeiros são classificados e mensurados segundo características contratuais e modelo de negócios. Provisões exigem obrigação presente, saída provável de recursos e estimativa confiável; passivos contingentes têm tratamento distinto. Participações societárias podem exigir equivalência patrimonial ou consolidação.",
+          "trap": "Reconhecer provisão para qualquer risco possível ou confundir provisão com reserva de lucros."
+        },
+        {
+          "t": "Combinações, impairment, depreciação, arrendamentos e intangíveis",
+          "ref": "Contabilidade Geral e Avançada",
+          "theory": "Combinação de negócios envolve identificar adquirente, mensurar ativos e passivos identificáveis e apurar ágio ou ganho por compra vantajosa. Impairment verifica recuperabilidade. Depreciação, amortização e exaustão alocam valor ao longo da vida útil. Arrendamentos e intangíveis seguem critérios específicos.",
+          "trap": "Confundir depreciação com perda por impairment ou reconhecer ativo intangível sem atender aos critérios de identificabilidade e controle."
+        },
+        {
+          "t": "Demonstrações contábeis e análise",
+          "ref": "Contabilidade Geral e Avançada",
+          "theory": "Balanço patrimonial, DRE, DRA, DMPL, DFC e DVA apresentam dimensões diferentes do desempenho e da posição financeira. Análise horizontal compara evolução; índices avaliam liquidez, estrutura, rentabilidade e eficiência. A interpretação exige contexto, período comparável e qualidade dos dados.",
+          "trap": "Concluir saúde financeira a partir de um único índice ou confundir lucro contábil com geração de caixa."
+        }
+      ]
+    },
+    {
+      "d": "Auditoria",
+      "topics": [
+        {
+          "t": "Normas, objetivos e procedimentos de auditoria",
+          "ref": "Auditoria",
+          "theory": "Auditoria obtém evidência apropriada e suficiente para reduzir risco de auditoria a nível aceitavelmente baixo e fundamentar opinião. Normas NBC TA e NBC PA orientam planejamento, execução, documentação e comunicação. Testes de observância avaliam controles; procedimentos substantivos verificam distorções relevantes.",
+          "trap": "Confundir teste de controle com teste substantivo ou afirmar que auditoria garante ausência absoluta de fraude."
+        },
+        {
+          "t": "Amostragem, evidências e documentação",
+          "ref": "Auditoria",
+          "theory": "Amostragem permite concluir sobre população a partir de itens selecionados, considerando risco e tamanho. Evidência deve ser suficiente e apropriada, com relevância e confiabilidade. Documentação registra procedimentos, achados, julgamentos e conclusões de forma que auditor experiente compreenda o trabalho.",
+          "trap": "Confundir suficiência (quantidade) com adequação (qualidade) da evidência."
+        },
+        {
+          "t": "Auditoria do ativo circulante",
+          "ref": "Auditoria",
+          "theory": "Examine caixa, bancos, recebíveis e estoques. Reconciliações, confirmação externa, corte de operações, rastreamento de recebimentos e testes de custo podem revelar saldo credor de caixa, recebíveis fictícios, receitas omitidas ou estoque superavaliado.",
+          "trap": "Aceitar saldo contábil sem confrontar existência, titularidade, mensuração e documentação de suporte."
+        },
+        {
+          "t": "Auditoria de ativos não circulantes, passivos e patrimônio líquido",
+          "ref": "Auditoria",
+          "theory": "Investimentos, imobilizado e intangível exigem verificar existência, classificação, mensuração, depreciação e recuperabilidade. Passivos demandam busca de obrigações não registradas, confirmação e análise de pagamentos posteriores. Patrimônio líquido requer comprovação de integralização e adequada classificação de reservas.",
+          "trap": "Testar apenas os saldos registrados e ignorar a possibilidade de passivos omitidos."
+        },
+        {
+          "t": "Fraudes, resultados, importações e sigilo financeiro",
+          "ref": "Auditoria",
+          "theory": "A auditoria avalia riscos de fraude em receitas, despesas, estoques, operações de importação e distribuição disfarçada de lucros. A LC 105/2001 trata do sigilo das operações de instituições financeiras e suas hipóteses legais de acesso. Indícios exigem investigação e documentação, não conclusão automática.",
+          "trap": "Tratar indício como prova definitiva ou ignorar requisitos legais para acesso a informações protegidas."
+        }
+      ]
+    },
+    {
+      "d": "Direito Tributário",
+      "topics": [
+        {
+          "t": "Competência tributária e limitações ao poder de tributar",
+          "ref": "Direito Tributário",
+          "theory": "Competência tributária é atribuída constitucionalmente aos entes federativos e não se confunde com capacidade tributária ativa. Limitações incluem princípios e imunidades, como legalidade, anterioridade, irretroatividade e isonomia, observadas exceções constitucionais.",
+          "trap": "Confundir imunidade constitucional com isenção legal ou presumir que competência tributária pode ser transferida."
+        },
+        {
+          "t": "Espécies tributárias e legislação tributária",
+          "ref": "Direito Tributário",
+          "theory": "Tributos são classificados segundo critérios constitucionais e legais. Fontes, vigência, aplicação, interpretação e integração da legislação tributária seguem o CTN e normas complementares. A análise temporal é decisiva para identificar qual regra incide sobre determinado fato.",
+          "trap": "Confundir vigência com aplicação ou usar analogia para exigir tributo não previsto em lei."
+        },
+        {
+          "t": "Obrigação, fato gerador, sujeitos e responsabilidade",
+          "ref": "Direito Tributário",
+          "theory": "A obrigação principal tem por objeto pagar tributo ou penalidade pecuniária; a acessória envolve deveres instrumentais. O fato gerador concretiza a hipótese legal. Sujeito ativo cobra; sujeito passivo pode ser contribuinte ou responsável. Solidariedade e responsabilidade exigem fundamento normativo.",
+          "trap": "Afirmar que obrigação acessória depende sempre de tributo devido ou que qualquer terceiro pode ser responsabilizado sem previsão legal."
+        },
+        {
+          "t": "Crédito tributário: lançamento, suspensão, extinção e exclusão",
+          "ref": "Direito Tributário",
+          "theory": "O crédito tributário decorre da obrigação e é constituído pelo lançamento. Modalidades incluem lançamento de ofício, por declaração e por homologação. Suspensão impede temporariamente a exigibilidade; extinção encerra o crédito; exclusão impede sua constituição nas hipóteses legais.",
+          "trap": "Confundir suspensão com extinção ou exclusão do crédito tributário."
+        },
+        {
+          "t": "Administração tributária, fiscalização e sigilo",
+          "ref": "Direito Tributário",
+          "theory": "A Administração tributária exerce fiscalização, cobrança, inscrição em dívida ativa e emissão de certidões. O sigilo fiscal protege informações obtidas em razão do ofício, com hipóteses legais de compartilhamento. Certidões negativas e positivas com efeitos de negativa seguem requisitos próprios.",
+          "trap": "Supor que sigilo fiscal impede toda troca institucional de informações ou que qualquer certidão positiva impede regularidade fiscal."
+        },
+        {
+          "t": "Processo fiscal, ilícitos e planejamento tributário",
+          "ref": "Direito Tributário",
+          "theory": "O processo administrativo fiscal segue rito próprio, inclusive o Decreto 70.235/1972. Ilícitos podem ser administrativos ou penais; crimes tributários exigem análise dos tipos legais. Planejamento tributário distingue elisão lícita, evasão ilícita e abuso de formas, conforme fatos e legislação.",
+          "trap": "Tratar todo planejamento tributário como ilícito ou considerar que a forma documental prevalece sempre sobre a realidade."
+        }
+      ]
+    },
+    {
+      "d": "Direito Previdenciário",
+      "topics": [
+        {
+          "t": "Seguridade Social e princípios constitucionais",
+          "ref": "Direito Previdenciário",
+          "theory": "Seguridade Social compreende saúde, previdência e assistência social, com organização e princípios constitucionais próprios. Previdência tem caráter contributivo e filiação conforme regime; assistência independe de contribuição direta; saúde é direito de todos e dever do Estado.",
+          "trap": "Confundir previdência contributiva com assistência social não contributiva."
+        },
+        {
+          "t": "Legislação previdenciária e direito intertemporal",
+          "ref": "Direito Previdenciário",
+          "theory": "Normas previdenciárias exigem atenção a vigência, hierarquia, interpretação, integração e eficácia. Direito adquirido, expectativa de direito e proteção da confiança têm efeitos distintos. Mudanças legislativas devem ser analisadas conforme data de implementação dos requisitos e regras de transição.",
+          "trap": "Aplicar automaticamente a lei atual a situação consolidada sob legislação anterior sem examinar regras intertemporais."
+        },
+        {
+          "t": "Regimes previdenciários, segurados e dependentes",
+          "ref": "Direito Previdenciário",
+          "theory": "O sistema inclui RGPS, regimes próprios, regimes especiais e previdência complementar. No RGPS, segurados obrigatórios e facultativos têm critérios próprios de filiação; dependentes são definidos em classes e requisitos legais. Qualidade de segurado pode ser mantida durante período de graça.",
+          "trap": "Confundir inscrição com filiação ou presumir que todo dependente tem direito independentemente da classe e comprovação exigidas."
+        },
+        {
+          "t": "Custeio, contribuições e salário de contribuição",
+          "ref": "Direito Previdenciário",
+          "theory": "O financiamento da seguridade envolve contribuições sociais e outras receitas. O salário de contribuição possui limites e parcelas integrantes ou excluídas segundo lei. Empresas, empregadores e segurados têm obrigações de arrecadação e recolhimento em prazos definidos.",
+          "trap": "Incluir automaticamente toda verba paga no salário de contribuição ou ignorar teto e regras específicas de incidência."
+        },
+        {
+          "t": "Prescrição, decadência, responsabilidade e ilícitos",
+          "ref": "Direito Previdenciário",
+          "theory": "Prescrição e decadência têm objetos e marcos próprios. Responsabilidade solidária pode ocorrer em contextos legalmente previstos, como construção civil, cessão de mão de obra e grupo econômico. Isenções e parcelamentos dependem de requisitos, manutenção e hipóteses de perda.",
+          "trap": "Confundir prazo decadencial para constituição com prazo prescricional para cobrança."
+        }
+      ]
+    },
+    {
+      "d": "Legislação Tributária",
+      "topics": [
+        {
+          "t": "Imposto sobre a Renda: pessoa física e jurídica",
+          "ref": "Legislação Tributária",
+          "theory": "O IR incide sobre renda e proventos, considerando disponibilidade econômica ou jurídica e acréscimo patrimonial. Para pessoas físicas, examine fato gerador, sujeição passiva, base, deduções, carnê-leão e ajuste anual. Para pessoas jurídicas, compare lucro real, presumido e arbitrado, regimes de caixa e competência e tributação na fonte.",
+          "trap": "Confundir regime de caixa com regime de competência ou aplicar dedução sem previsão normativa."
+        },
+        {
+          "t": "CSLL e contribuições sociais PIS/Pasep e Cofins",
+          "ref": "Legislação Tributária",
+          "theory": "A CSLL possui regras próprias de incidência, sujeição passiva, base e apuração. PIS/Pasep e Cofins podem seguir regimes cumulativo e não cumulativo, com regras específicas de créditos, base de cálculo e apuração. A resposta depende do enquadramento e da operação.",
+          "trap": "Presumir que todo contribuinte pode apropriar créditos ou que as regras de PIS/Cofins são idênticas em todos os regimes."
+        },
+        {
+          "t": "IPI, IOF, ITR e CIDE-Combustíveis",
+          "ref": "Legislação Tributária",
+          "theory": "Cada tributo possui materialidade, sujeito passivo, base de cálculo e regras constitucionais próprias. IPI relaciona-se a produtos industrializados; IOF a operações financeiras definidas; ITR à propriedade territorial rural; CIDE-Combustíveis à comercialização de combustíveis abrangidos. Verifique fato gerador e momento de ocorrência.",
+          "trap": "Confundir o tributo devido pela operação com a natureza econômica do bem ou serviço envolvido."
+        },
+        {
+          "t": "CBS e Imposto Seletivo na reforma do consumo",
+          "ref": "Legislação Tributária",
+          "theory": "O edital incorpora a Contribuição Social sobre Bens e Serviços e o Imposto Seletivo, com incidência, imunidades, fato gerador, local, base, alíquotas, sujeito passivo, apuração, não cumulatividade, devolução e regimes específicos. A legislação de transição e a regulamentação devem ser conferidas na versão vigente.",
+          "trap": "Estudar a reforma apenas com regras antigas de PIS/Cofins ou tratar CBS e Imposto Seletivo como tributos com a mesma finalidade."
+        },
+        {
+          "t": "Simples Nacional: enquadramento e abrangência",
+          "ref": "Legislação Tributária",
+          "theory": "O Simples Nacional é regime diferenciado para microempresas e empresas de pequeno porte, com regras de inscrição, baixa, tributos abrangidos, vedações, alíquotas, base, recolhimento, créditos, obrigações acessórias e exclusão.",
+          "trap": "Supor que toda empresa de pequeno porte pode optar pelo Simples ou que o regime elimina todas as obrigações acessórias."
+        },
+        {
+          "t": "Tributação, fiscalização e procedimentos de apuração",
+          "ref": "Legislação Tributária",
+          "theory": "A aplicação da legislação tributária exige identificar operação, período, sujeito, base de cálculo, alíquota, regime e obrigação acessória. Fiscalização e processo administrativo podem revisar declarações, identificar omissões e aplicar acréscimos legais conforme lei.",
+          "trap": "Resolver cálculo sem identificar o regime tributário, o período de apuração e a regra de transição aplicável."
+        }
+      ]
+    },
+    {
+      "d": "Comércio Internacional",
+      "topics": [
+        {
+          "t": "Teorias econômicas e fundamentos do comércio internacional",
+          "ref": "Comércio Internacional",
+          "theory": "Teorias clássicas e modernas explicam especialização, vantagens absolutas e comparativas e ganhos do comércio. Em economias abertas, fluxos comerciais, câmbio, balanço de pagamentos e políticas públicas influenciam competitividade e alocação de recursos.",
+          "trap": "Confundir vantagem comparativa com vantagem absoluta ou supor que um país precisa ser mais eficiente em tudo para se beneficiar do comércio."
+        },
+        {
+          "t": "GATT, OMC e regras multilaterais",
+          "ref": "Comércio Internacional",
+          "theory": "O sistema multilateral estabelece princípios e disciplinas para reduzir barreiras e organizar relações comerciais. O GATT 1994, acordos sobre barreiras técnicas, antidumping, valoração, inspeção, origem, subsídios e salvaguardas disciplinam instrumentos específicos.",
+          "trap": "Tratar antidumping como tarifa comum ou confundir barreira técnica legítima com medida protecionista incompatível com acordos."
+        },
+        {
+          "t": "Integração econômica e Mercosul",
+          "ref": "Comércio Internacional",
+          "theory": "Integração pode assumir zona de preferência tarifária, área de livre comércio, união aduaneira e mercado comum. Mercosul possui estrutura institucional e instrumentos como Tratado de Assunção, Protocolo de Ouro Preto e Protocolo de Olivos, além da Tarifa Externa Comum e regras de origem.",
+          "trap": "Confundir área de livre comércio com união aduaneira: a segunda pressupõe tarifa externa comum."
+        },
+        {
+          "t": "Política de comércio exterior e órgãos intervenientes",
+          "ref": "Comércio Internacional",
+          "theory": "A política brasileira envolve órgãos com competências regulatórias, fiscais, sanitárias, ambientais e aduaneiras. Exportação e importação exigem tratamento administrativo, licenças e controles conforme mercadoria, origem, destino e operação.",
+          "trap": "Supor que a Receita Federal é o único órgão interveniente em operações de comércio exterior."
+        },
+        {
+          "t": "Câmbio, pagamentos, seguros, logística e Incoterms",
+          "ref": "Comércio Internacional",
+          "theory": "Operações internacionais envolvem modalidades de pagamento, mercado de câmbio, seguros e riscos de transporte. Incoterms distribuem obrigações, custos e riscos entre vendedor e comprador, mas não substituem contrato, transferência de propriedade ou regras de pagamento.",
+          "trap": "Interpretar Incoterms como regras de transferência de propriedade ou como substitutos de todo o contrato internacional."
+        }
+      ]
+    },
+    {
+      "d": "Legislação Aduaneira",
+      "topics": [
+        {
+          "t": "Jurisdição aduaneira, território e intervenientes",
+          "ref": "Legislação Aduaneira",
+          "theory": "Território aduaneiro, zonas primária e secundária, locais e recintos alfandegados delimitam a atuação da autoridade aduaneira. Intervenientes incluem Administração Aduaneira, órgãos públicos e pessoas físicas ou jurídicas participantes do comércio exterior.",
+          "trap": "Confundir território aduaneiro com território geográfico nacional sem considerar áreas e regimes específicos."
+        },
+        {
+          "t": "Controle de veículos, mercadorias e despacho aduaneiro",
+          "ref": "Legislação Aduaneira",
+          "theory": "O controle aduaneiro alcança veículos e mercadorias. Despacho de importação e exportação envolve declaração, conferência, seleção, fiscalização e desembaraço. Portal Único e procedimentos digitais integram dados e controles. Auditorias posteriores podem revisar operações liberadas.",
+          "trap": "Confundir registro da declaração com desembaraço ou presumir que a liberação impede auditoria posterior."
+        },
+        {
+          "t": "Regimes aduaneiros especiais e áreas especiais",
+          "ref": "Legislação Aduaneira",
+          "theory": "Regimes incluem trânsito, admissão e exportação temporárias, entreposto, depósito especial, loja franca, Recof e Repetro. Zona Franca de Manaus, áreas de livre comércio e ZPE possuem tratamento legal próprio. Cada regime condiciona suspensão, permanência, destinação e controle.",
+          "trap": "Tratar suspensão tributária como isenção definitiva ou ignorar prazo e finalidade do regime."
+        },
+        {
+          "t": "Tributos sobre comércio exterior e reforma tributária",
+          "ref": "Legislação Aduaneira",
+          "theory": "Imposto de Importação e Imposto de Exportação possuem hipóteses, sujeitos, base e pagamento específicos. Operações também podem envolver IPI, Imposto Seletivo, CBS, CIDE-Combustíveis, AFRMM e taxas. Regimes diferenciados incluem RTE, RTS e RTU.",
+          "trap": "Somar tributos sem verificar incidência, imunidade, suspensão, regime especial ou regra de transição."
+        },
+        {
+          "t": "Infrações, penalidades, decadência e prescrição",
+          "ref": "Legislação Aduaneira",
+          "theory": "Infrações aduaneiras são apuradas conforme definição legal, com penalidades como perdimento, multas e sanções administrativas. Denúncia espontânea e autorregularização têm requisitos. Decadência e prescrição devem ser distinguidas e aplicadas ao procedimento correspondente.",
+          "trap": "Confundir perdimento com multa ou aplicar denúncia espontânea sem verificar o momento e os requisitos legais."
+        },
+        {
+          "t": "Processos aduaneiros, OEA e Remessa Conforme",
+          "ref": "Legislação Aduaneira",
+          "theory": "Processos específicos tratam de perdimento, sanções, salvaguardas, antidumping, consultas e verificação de origem. Programas de conformidade incluem Operador Econômico Autorizado e Remessa Conforme, com critérios e benefícios condicionados ao cumprimento de requisitos.",
+          "trap": "Presumir que a certificação OEA elimina fiscalização ou que adesão a programa de conformidade afasta todas as obrigações."
+        }
+      ]
+    }
+  ],
+  "questions": [],
+  "id": "rfb-auditor-fgv-2026"
+}
