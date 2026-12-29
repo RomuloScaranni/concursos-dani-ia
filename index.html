@@ -31,7 +31,7 @@ body.dani-locked>header,body.dani-locked>main,body.dani-locked>nav{visibility:hi
 #dani-login-gate-1104 button{width:100%;padding:13px 16px;border:0;border-radius:11px;background:#6746a5;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
 #dani-login-gate-1104 .dlg-error{min-height:20px;margin:11px 0 0;color:#a42b42;font-size:13px;font-weight:600}
 #dani-login-gate-1104 .dlg-foot{margin-top:18px;color:#8a8296;font-size:11px}
-@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.6</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
+@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.10</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
 const seed=[];function q(d,t,p,a,c,e,x){seed.push({id:'b'+(seed.length+1),d,t,p,a,c,e,x,source:'Questão inédita • banco beta',banca:'Genérica'});}
 q('Português','Concordância','Qual frase está de acordo com a norma-padrão?',['Haviam muitos candidatos.','Fazem dois anos que estudo.','Existem muitas vagas.','Houve muitas inscrições foram feitas.'],2,'Existir concorda com o sujeito. Haver no sentido de existir e fazer indicando tempo são impessoais.','Existem três livros; há três livros.');
 q('Português','Crase','Em qual alternativa a crase está correta?',['Vou à escola.','Vou à pé.','Entreguei à ele.','Começou à estudar.'],0,'A crase ocorre na fusão da preposição a com o artigo feminino a.','Vou ao mercado → vou à escola.');
@@ -103,7 +103,28 @@ function formatV3(q,c){if(q.source?.startsWith('Inédita • IA'))return {...q,m
 
 function trainLessonsLegacy(i){let ids=lessons.map((l,j)=>({l,j})).filter(({l,j})=>i!==undefined?j===i:tracks[track].includes(l.d)&&(!filter||l.d===filter)&&(!searchLesson||(l.t+' '+l.theory+' '+l.d).toLowerCase().includes(searchLesson.toLowerCase()))).map(x=>'lesson-'+x.j);let qs=shuffle(bank().filter(q=>ids.includes(q.id))).map(q=>{let a=shuffle(q.a);return {...q,a,c:a.indexOf(q.a[q.c])}});if(qs.length)begin(qs,'study',0);else alert('Nenhuma aula encontrada.');}
 
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let db={history:[],custom:[],edits:[],org:'Petrobras',cargo:'',banca:'Todas',topics:''};try{Object.assign(db,JSON.parse(localStorage.getItem('dani-v1')||'{}'))}catch{}let page='home',run=null,last=null;function save(){try{localStorage.setItem('dani-v1',JSON.stringify(db))}catch{alert('Não foi possível salvar no dispositivo. Exporte seu histórico.')}}function bank(){return [...seed,...db.custom]}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function pct(a,b){return b?Math.round(a/b*100):0}function stats(){let h=db.history.flatMap(s=>s.rows);return {h,ok:h.filter(r=>r.ok).length}}function go(p){if(p==='study')p='home';if(p==='setup'){lessonScope=null;cfg.mode='exam';cfg.ds=studyConfig().ds;cfg.level=studyConfig().level==='Todos'?'Modelo de prova real (aproximação)':studyConfig().level;cfg.banca=bank13(studyConfig().banca);cfg.format=studyConfig().format;cfg.penalty=tf13(cfg)?'1':'0'}page=p;render();window.scrollTo(0,0)}let errorVariantBusy15=false;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let db={history:[],custom:[],edits:[],org:'Petrobras',cargo:'',banca:'Todas',topics:''};try{Object.assign(db,JSON.parse(localStorage.getItem('dani-v1')||'{}'))}catch{}let page='home',run=null,last=null;function save(){try{localStorage.setItem('dani-v1',JSON.stringify(db))}catch{alert('Não foi possível salvar no dispositivo. Exporte seu histórico.')}}function bank(){return [...seed,...db.custom]}
+function bank13(value){const v=String(value||'Todas').trim();return v||'Todas';}
+function tf13(c){return !!c && c.format==='tf';}
+function count13(c){return c && c.format==='multi4'?4:5;}
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function pct(a,b){return b?Math.round(a/b*100):0}function stats(){let h=db.history.flatMap(s=>s.rows);return {h,ok:h.filter(r=>r.ok).length}}function go(p){if(p==='study')p='home';if(p==='setup'){lessonScope=null;cfg.mode='exam';cfg.ds=studyConfig().ds;cfg.level=studyConfig().level==='Todos'?'Modelo de prova real (aproximação)':studyConfig().level;cfg.banca=bank13(studyConfig().banca);cfg.format=studyConfig().format;cfg.penalty=tf13(cfg)?'1':'0'}page=p;render();window.scrollTo(0,0)}
+// v1.25.7 — status global definido antes de qualquer wrapper legado.
+window.status9 = window.status9 || function(message){
+  const text = String(message == null ? '' : message);
+  let node = document.getElementById('status9');
+  if(!node){
+    node = document.createElement('p');
+    node.id = 'status9';
+    node.setAttribute('role','status');
+    node.setAttribute('aria-live','polite');
+    (document.getElementById('app') || document.body).prepend(node);
+  }
+  node.textContent = text;
+  node.hidden = !text;
+};
+
+let errorVariantBusy15=false;
 // Compatibilidade de inicialização v1.25.1: helpers usados por camadas posteriores.
 function knownId14(){return db.baseId===undefined||db.baseId===null?'':String(db.baseId)}
 function contestKey14(){const p=typeof active8==='function'?active8():null;return p?'pack:'+p.id:'official:'+knownId14()+':'+String(db.org||'')+':'+String(db.cargo||'')}
@@ -317,7 +338,7 @@ topic14('Redação oficial','A comunicação oficial privilegia clareza, objetiv
 
 
 // 1.5.0: study by topic, independent mastery, and verified exam blueprints.
-let topicFocus15='',fixQty15=10,layout15=false;
+let topicFocus15='',fixQty15=10,fixLevel13='Todos',fixFormat13='auto',layout15=false;
 const clamp15=x=>Math.max(0,Math.min(100,x));
 const topicKey15=(key,d,t)=>JSON.stringify([key,d,t]);
 function item15(key,d,t){return db.topicProgress15?.[topicKey15(key,d,t)]||{ok:0,total:0,rounds:0,mastery:0,last:0,read:false}}
@@ -1100,21 +1121,43 @@ function classifyStudyArea15(d){
  if(/direito|administracao|economia|financas|gestao|contabilidade|auditoria|legislacao|historia|geografia|sociologia|filosofia|politica|comercio internacional|aduaneira/.test(n))return 'Humanas e Gestão';
  return 'Conhecimentos Específicos';
 }
-function courseHome(){
+courseHome = function(){
  let g=courseGroups(),tot=totals14();
  let groups=['Linguagens','Exatas e Tecnologia','Humanas e Gestão','Conhecimentos Específicos'];
  let selected=studyArea15;
  let areaCards=groups.map(name=>{
   let items=g.map((m,i)=>({...m,i})).filter(m=>classifyStudyArea15(m.d)===name);
   if(!items.length)return '';
-  return `<button class="panel alt" style="text-align:left;width:100%;padding:18px" onclick="studyArea15=${JSON.stringify(name)};render()"><b style="font-size:17px">${name}</b><p class="muted">${items.length} matérias • ${items.reduce((a,m)=>a+m.ls.length,0)} assuntos</p><span>Entrar na área →</span></button>`;
+  return `<button class="panel alt" style="text-align:left;width:100%;padding:18px" onclick="studyArea15='${name}';render()"><b style="font-size:17px">${name}</b><p class="muted">${items.length} matérias • ${items.reduce((a,m)=>a+m.ls.length,0)} assuntos</p><span>Entrar na área →</span></button>`;
  }).join('');
  let list=selected?`<section><button class="alt" onclick="studyArea15='';render()">← Todas as áreas</button><h2>${esc(selected)}</h2>${g.map((m,i)=>({...m,i})).filter(m=>classifyStudyArea15(m.d)===selected).map(m=>{let r=result14(m.d);return `<div class="panel"><h3>${esc(m.d)}</h3><p>${m.ls.length} assuntos • ${fixPool7(m).length} questões locais</p><div class="bar"><i style="width:${progress14(r)}%"></i></div><p>${r.total?progress14(r)+'% de aproveitamento • '+r.ok+'/'+r.total+' acertos':'Ainda não estudada'}</p><button onclick="openLesson6(${m.i})">Abrir matéria</button></div>`}).join('')||'<p>Nenhuma matéria cadastrada nesta área para o edital selecionado.</p>'}</section>`:`<section><h2>Índice de estudos</h2><p>Escolha uma área para encontrar as matérias e seus assuntos.</p><div class="grid">${areaCards}</div></section>`;
  return `<section><h2>Plano de estudos</h2><p>${esc(title14())}</p><div class="grid"><div class="stat">Aproveitamento acumulado<b>${tot.total?progress14(tot)+'%':'—'}</b></div><div class="stat">Acertos / respondidas<b>${tot.ok}/${tot.total}</b></div><div class="stat">Matérias estudadas<b>${g.filter(m=>result14(m.d).total).length}/${g.length}</b></div><div class="stat">Rodadas concluídas<b>${tot.rounds}</b></div></div><p class="muted">O progresso é separado por edital e cargo. Os simulados ficam exclusivamente na aba Simulados.</p></section>${list}${g.length?'':'<section><p>Esta base ainda não tem matérias. Importe um edital na aba Editais e crie os módulos.</p><button onclick="go(&quot;edit&quot;)">Importar edital</button></section>'}`;
 }
+
+function extractProgrammatic15(raw){
+ const s=String(raw||'').replace(/\r/g,'');
+ const patterns=[
+  /(?:ANEXO\s+[IVX0-9]+\s*[-–—.:]?\s*)?(?:CONTE[ÚU]DO\s+PROGRAM[ÁA]TICO|PROGRAMA\s+DAS\s+PROVAS|CONHECIMENTOS\s+GERAIS\s+E\s+ESPEC[ÍI]FICOS)/ig,
+  /CONHECIMENTOS\s+GERAIS/ig,
+  /CONHECIMENTOS\s+ESPEC[ÍI]FICOS/ig
+ ];
+ let starts=[];
+ for(const re of patterns){let m;while((m=re.exec(s))!==null)starts.push(m.index)}
+ if(!starts.length)return s.length>90000?s.slice(0,90000):s;
+ const start=Math.max(...starts);
+ let tail=s.slice(start);
+ const stop=/\n\s*ANEXO\s+[IVX0-9]+\s*[-–—.:]/ig;
+ let stops=[],m;while((m=stop.exec(tail))!==null&&m.index>1200)stops.push(m.index);
+ if(stops.length)tail=tail.slice(0,stops[0]);
+ tail=tail.trim();
+ if(tail.length>90000)tail=tail.slice(0,90000);
+ return tail;
+};
 async function createCourseFromManual15(){
  if(aiBusy8)return alert('Aguarde a operação atual de IA.');
  let text=$('topics')?.value.trim()||'';
+ let originalLength=text.length;
+ if(text.length>90000){let extracted=extractProgrammatic15(text);if(extracted.length>=80&&extracted.length<text.length){text=extracted;$('topics').value=text;if(status)status.textContent='Conteúdo programático localizado automaticamente ('+text.length.toLocaleString('pt-BR')+' caracteres de '+originalLength.toLocaleString('pt-BR')+'). Confira o trecho antes de continuar.';}}
  let org=$('org')?.value.trim()||'',cargo=$('cargo')?.value.trim()||'',bank=$('banca')?.value||'';
  let status=$('manualCourseStatus15');
  if(text.length<80)return alert('O conteúdo do edital está vazio ou muito curto. Importe o PDF ou cole o conteúdo programático, não apenas a capa do edital.');
@@ -1268,6 +1311,7 @@ function catalog14(baseId, profile){
 
 // Inicialização única após declarar todos os recursos do aplicativo.
 cfg.mode = 'exam';
+if(typeof window.status9 !== 'function') window.status9 = function(message){ console.warn(String(message||'')); };
 render();
 </script></body></html>
 
