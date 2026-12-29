@@ -46,7 +46,7 @@ body.dani-locked>header,body.dani-locked>main,body.dani-locked>nav{visibility:hi
 #dani-login-gate-1104 button{width:100%;padding:13px 16px;border:0;border-radius:11px;background:#6746a5;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
 #dani-login-gate-1104 .dlg-error{min-height:20px;margin:11px 0 0;color:#a42b42;font-size:13px;font-weight:600}
 #dani-login-gate-1104 .dlg-foot{margin-top:18px;color:#8a8296;font-size:11px}
-@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.24</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
+@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.26</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
 const seed=[];function q(d,t,p,a,c,e,x){seed.push({id:'b'+(seed.length+1),d,t,p,a,c,e,x,source:'Questão inédita • banco beta',banca:'Genérica'});}
 q('Português','Concordância','Qual frase está de acordo com a norma-padrão?',['Haviam muitos candidatos.','Fazem dois anos que estudo.','Existem muitas vagas.','Houve muitas inscrições foram feitas.'],2,'Existir concorda com o sujeito. Haver no sentido de existir e fazer indicando tempo são impessoais.','Existem três livros; há três livros.');
 q('Português','Crase','Em qual alternativa a crase está correta?',['Vou à escola.','Vou à pé.','Entreguei à ele.','Começou à estudar.'],0,'A crase ocorre na fusão da preposição a com o artigo feminino a.','Vou ao mercado → vou à escola.');
@@ -1719,17 +1719,30 @@ createCourseFromManual15 = async function(){
     const contest=String(meta.contest||meta.institution||'').trim();
     const bank=String(meta.bank||'').trim();
     const positions=Array.isArray(meta.positions)?meta.positions.map(x=>String(x).trim()).filter(Boolean):[];
-    const cargo=String(meta.selectedPosition||formCargo||'').trim();
+    let cargo=String(meta.selectedPosition||formCargo||'').trim();
     if(!org||!bank||!contest){
       if(status)status.textContent='Identificação inconclusiva. Revise instituição e banca manualmente antes de tentar novamente.';
       $('org').value=formOrg;$('cargo').value=formCargo;$('banca').value=formBank||'Todas';
       throw Error('Não consegui confirmar a instituição, o concurso e a banca pelo documento. Nenhum edital foi cadastrado. Confira os campos e tente novamente.');
     }
     if(r.needsPositionSelection||(!cargo&&positions.length>1)||!Array.isArray(r.modules)||!r.modules.length){
-      const choices=positions.length?positions.join('\n• '):'Cargo não identificado';
-      if(status)status.textContent='Concurso identificado: '+contest+'. Selecione o cargo correto no campo Cargo e gere novamente. Cargos encontrados: '+choices;
+      const choices=positions.map((x,i)=>(i+1)+'. '+x).join('\n');
       $('org').value=org;$('cargo').value='';$('banca').value=bank;
-      throw Error('O documento possui mais de um cargo ou não foi possível associar o conteúdo programático a um cargo. Cargos identificados:\n• '+choices+'\nPreencha o cargo desejado e gere novamente. Nenhum registro foi salvo.');
+      if(!positions.length)throw Error('O concurso foi identificado como '+contest+', mas os cargos não foram extraídos. Confira o documento e tente novamente.');
+      const answer=window.prompt('Concurso identificado: '+contest+'\nBanca: '+bank+'\n\nEste edital possui vários cargos. Escolha o número do cargo para gerar o plano de estudos:\n\n'+choices+'\n\nDigite o número ou o nome do cargo:');
+      if(!answer)throw Error('Seleção de cargo cancelada. O concurso foi identificado, mas nenhum plano foi salvo.');
+      const n=Number(answer.trim());
+      const selected=Number.isInteger(n)&&n>=1&&n<=positions.length?positions[n-1]:positions.find(x=>norm8(x)===norm8(answer))||positions.find(x=>norm8(x).includes(norm8(answer)));
+      if(!selected)throw Error('Cargo não reconhecido. Digite o número da lista ou o nome do cargo.');
+      $('cargo').value=selected;
+      if(status)status.textContent='Concurso '+contest+' identificado. Extraindo agora o conteúdo programático do cargo: '+selected+'…';
+      const secondPrompt=`Analise o mesmo edital abaixo, cuja identidade já foi confirmada: instituição ${org}; concurso ${contest}; edital ${meta.notice||''}; banca ${bank}. Extraia EXCLUSIVAMENTE o conteúdo programático do cargo/área: ${selected}. Não retorne disciplinas de outros cargos. Preserve todos os conhecimentos básicos comuns e os conhecimentos específicos deste cargo, separados por disciplina. Cada tópico precisa ter referência literal curta do texto e explicação didática fiel. Retorne JSON estrito: {"identification":{"institution":${JSON.stringify(org)},"contest":${JSON.stringify(contest)},"notice":${JSON.stringify(String(meta.notice||''))},"bank":${JSON.stringify(bank)},"positions":${JSON.stringify(positions)},"selectedPosition":${JSON.stringify(selected)},"confidence":"high","evidence":${JSON.stringify(meta.evidence||[])}},"needsPositionSelection":false,"modules":[{"d":"nome real da disciplina","topics":[{"t":"tópico","ref":"trecho literal","theory":"explicação didática","trap":"cuidado de prova"}]}]}. Se o texto não permitir identificar os tópicos deste cargo, retorne modules=[] e não invente. Documento completo:\n${text}`;
+      const selectedResult=await request9(secondPrompt);
+      if(!Array.isArray(selectedResult?.modules)||!selectedResult.modules.length)throw Error('O cargo '+selected+' foi selecionado, mas a IA não conseguiu extrair suas disciplinas. Nenhum edital foi cadastrado.');
+      r.modules=selectedResult.modules;
+      cargo=selected;
+      r.needsPositionSelection=false;
+      r.identification={...meta,...(selectedResult.identification||{}),institution:org,contest,bank,positions,selectedPosition:selected};
     }
     if(meta.confidence==='low')throw Error('A identificação automática teve baixa confiança. Confira a capa e informe instituição, cargo e banca antes de salvar.');
     let names=new Set();
@@ -1774,7 +1787,7 @@ createCourseFromManual15 = async function(){
 /* Simulados must use the selected edital curriculum, never the question-bank taxonomy. */
 configureV3 = function(){
   let modules=(typeof catalogActive14==='function'?catalogActive14():[])||[];
-  if(!active8() && knownId14()==='0') modules=profileCatalog18();
+  if(!active8() && knownId14()==='0') modules=window.profileCatalog18();
   const disciplines=[...new Set(modules.filter(m=>m&&typeof m.d==='string').map(m=>m.d.trim()).filter(Boolean))];
   const key=contestKey14();
   db.simuladoDisciplines14=db.simuladoDisciplines14||{};
@@ -1802,5 +1815,30 @@ allDisc = function(){
     }
   }catch(e){console.error('Falha ao listar disciplinas do edital:',e)}
   return [...new Set(bank().map(q=>q.d).filter(Boolean))];
+};
+
+
+/* Compatibilidade com bindings lexicais do script principal */
+window.profileId18 = function(){
+  let v=String(db.profile14||'6');
+  if(v==='processos')v='6';
+  if(v==='dados')v='7';
+  if(!petrobrasMeta18.some(x=>String(x.id)===v))v='6';
+  db.profile14=v;
+  return v;
+};
+window.profileName18 = function(id=window.profileId18()){
+  return petrobrasMeta18.find(x=>String(x.id)===String(id))?.name||'Ênfase 6: Analista de Sistemas – Processos de Negócio';
+};
+window.profileCatalog18 = function(){
+  const id=window.profileId18();
+  const common=commonPetroModules17();
+  if(id==='6'||id==='7'){
+    const specific=catalog14('0',id==='7'?'7':'6');
+    return [...common,...specific];
+  }
+  const profiles=window.__petrobrasProfiles18||[];
+  const p=profiles.find(x=>String(x.id)===String(id));
+  return [...common,...(p?(p.blocks||[]).map(b=>({d:b.title,topics:(b.topics||[]).map(t=>({...t}))})):[])];
 };
 </script></body></html>
