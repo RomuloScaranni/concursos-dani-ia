@@ -15,3 +15,10 @@ CHECKLIST — PUBLICAÇÃO CLOUDFLARE
 [ ] Testar geração de 3–5 questões.
 [ ] Testar aprofundamento de resposta no resultado do simulado.
 [ ] Só depois atualizar o repositório Android com a URL pages.dev real.
+
+
+VERSÃO 1.8.0 — VALIDAR CATÁLOGO PETROBRAS
+[ ] Petrobras 2021 — Superior lista 24 ênfases.
+[ ] Ênfases 1, 4, 5, 6, 7 e 24 exibem conteúdos específicos coerentes.
+[ ] Blocos I, II e III aparecem para as ênfases com roteiro resumido.
+[ ] Gemini aprofunda um tópico e gera questões no bloco escolhido.

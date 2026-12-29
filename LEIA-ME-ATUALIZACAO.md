@@ -1,4 +1,4 @@
-# Concursos para Dani — Cloudflare Pages + Gemini automático
+# Concursos para Dani — Cloudflare Pages + Gemini automático — versão 1.8.0 — versão 1.8.0
 
 ## O que esta versão faz
 
@@ -12,6 +12,9 @@
 - Adiciona limitação por aparelho, IP e total diário com D1.
 - Adiciona botão de aprofundamento prático com Gemini nas correções de questões, inclusive no resultado do modo prova. A explicação fica salva no dispositivo para reutilização.
 - Inclui o pacote de estudo Receita Federal — Auditor-Fiscal / FGV como base pré-carregada no index.html, além do JSON separado para backup.
+- Corrige o seletor Petrobras 2021 — Superior: agora lista as **24 ênfases oficiais** do Anexo I.
+- Vincula cada ênfase ao respectivo roteiro de conhecimentos específicos em três blocos, com tópicos resumidos do Anexo III; as ênfases 6 e 7 preservam os roteiros didáticos mais completos já existentes.
+- Permite aprofundar os tópicos resumidos com Gemini e gerar questões específicas por bloco. O conteúdo resumido não substitui a leitura do edital integral.
 
 ## Estrutura
 
@@ -23,8 +26,13 @@
 - `schema.sql` — tabelas D1 para cache e proteção.
 - `_routes.json` — executa Functions somente em `/api/*`.
 - `receita-auditor-fiscal-fgv-pack.json` — cópia de segurança do pacote de estudo da Receita.
+- `petrobras-2021-24-emphases.json` — catálogo de auditoria das 24 ênfases e dos roteiros resumidos derivados do Anexo III.
 
 A pasta `netlify/`, `netlify.toml`, `generate-openai.cjs` e o arquivo antigo `discove.cjs` não fazem parte da nova infraestrutura e devem ser removidos da branch de migração.
+
+## Correção Petrobras 2021 — versão 1.8.0
+
+Na tela **Início → Estudar conteúdo → Concurso que estou estudando**, selecione Petrobras 2021 — Superior. O seletor de ênfase deve apresentar da 1 à 24. As opções 6 e 7 mantêm os roteiros preexistentes; as outras opções abrem três módulos de conhecimentos específicos (Blocos I, II e III), além de Português e Inglês. Os títulos e resumos dos tópicos são uma organização didática resumida do Anexo III; antes de estudar, consulte o PDF oficial e use o Gemini para aprofundar cada tópico.
 
 ## Publicar na branch que você já criou
 
@@ -84,6 +92,8 @@ Não configure `AI_PROVIDER`, OpenAI ou `DANI_ACCESS_CODE`. Não coloque chaves 
 Depois de salvar as variáveis e secrets, faça novo deploy.
 
 ## Testes antes de criar APK
+
+0. Em **Início → Estudar conteúdo**, selecione Petrobras 2021 — Superior e confirme que o seletor mostra as 24 ênfases. Teste a ênfase 1, a 4, a 6, a 7 e a 24: cada uma deve exibir módulos coerentes com o cargo. Para as ênfases 1–5 e 8–24, os tópicos resumidos podem ser aprofundados com Gemini.
 
 1. Abra `https://SEU-PROJETO.pages.dev/api/health`. Deve retornar `geminiReady: true` e `rateLimitReady: true`. A verificação consulta o metadado do modelo Gemini, sem gerar texto nem consumir tokens de saída.
 2. Abra o site do projeto Pages e confirme o aviso “Gemini pronto • conexão automática ativa”.
