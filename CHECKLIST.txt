@@ -1,33 +1,40 @@
-CHECKLIST — PUBLICAÇÃO CLOUDFLARE
+CHECKLIST — CONCURSOS PARA DANI v1.10.0
 
-[ ] Usar a branch existente cloudflare-migration.
-[ ] Enviar o conteúdo do ZIP para a raiz da branch.
-[ ] Excluir netlify.toml, netlify/, discove.cjs e migração-cloudflare vazio.
-[ ] Criar D1 concursos-dani-db.
-[ ] Executar schema.sql no Console D1.
-[ ] Vincular D1 ao Pages com binding DB.
-[ ] Criar Pages conectado ao GitHub, branch cloudflare-migration, build vazio, output ".".
-[ ] Configurar GEMINI_MODEL.
-[ ] Criar Secrets GEMINI_API_KEY, TAVILY_API_KEY e RATE_LIMIT_SALT.
-[ ] Configurar os limites globais/per-aparelho/per-IP.
-[ ] Publicar e testar /api/health.
-[ ] Testar pesquisa de edital e importação de PDF.
-[ ] Testar geração de 3–5 questões.
-[ ] Testar aprofundamento de resposta no resultado do simulado.
-[ ] Só depois atualizar o repositório Android com a URL pages.dev real.
+GITHUB / CLOUDFLARE
+[ ] Trabalhar somente na branch cloudflare-migration durante os testes.
+[ ] Enviar o conteúdo deste pacote para a raiz da branch.
+[ ] Preservar a branch principal sem merge até a validação final.
+[ ] Executar schema.sql novamente no D1 concursos-dani-db (migração aditiva).
+[ ] Confirmar binding D1 DB no Cloudflare Pages.
+[ ] Confirmar framework None, build command vazio e output directory .
 
+CHAVES / MODELOS
+[ ] Manter GEMINI_API_KEY e GEMINI_MODEL já configurados.
+[ ] Criar GROQ_API_KEY como Secret.
+[ ] Criar OPENROUTER_API_KEY como Secret.
+[ ] Manter TAVILY_API_KEY e RATE_LIMIT_SALT como Secrets.
+[ ] Configurar GROQ_MODEL=openai/gpt-oss-120b.
+[ ] Configurar OPENROUTER_MODEL=openrouter/free.
+[ ] Configurar AI_PROVIDER_ORDER=gemini,groq,openrouter.
+[ ] Conferir limites *_SAFE_RPM e *_SAFE_RPD com os limites reais de cada conta.
 
-VERSÃO 1.8.0 — VALIDAR CATÁLOGO PETROBRAS
-[ ] Petrobras 2021 — Superior lista 24 ênfases.
-[ ] Ênfases 1, 4, 5, 6, 7 e 24 exibem conteúdos específicos coerentes.
-[ ] Blocos I, II e III aparecem para as ênfases com roteiro resumido.
-[ ] Gemini aprofunda um tópico e gera questões no bloco escolhido.
+D1 / FAILOVER
+[ ] Confirmar tabelas api_provider_daily e api_provider_rotation.
+[ ] Confirmar tabelas api_provider_queue, api_provider_state e api_provider_events.
+[ ] /api/health retorna aiReady=true, rateLimitReady=true e queueReady=true.
+[ ] Health não gera chamadas de IA.
+[ ] Testar uma geração de duas questões.
+[ ] Testar explicação aprofundada.
+[ ] Testar interpretação de edital.
+[ ] Confirmar mensagem transparente quando Groq ou OpenRouter assume.
+[ ] Consultar api_provider_events e verificar que não armazena prompts/respostas.
 
+INTERFACE
+[ ] Cabeçalho mostra VERSÃO 1.10.0.
+[ ] Frase motivacional aparece abaixo do nome do aplicativo.
+[ ] Barra técnica de conexão/diagnóstico não aparece.
+[ ] Questões e explicações usam nomes genéricos de IA, sem assumir que sempre será Gemini.
 
-IA — DIAGNÓSTICO 1.8.1
-- GEMINI_API_KEY cadastrado como Secret (nunca no código)
-- GEMINI_MODEL cadastrado como Variable (sem prefixo models/)
-- D1 concursos-dani-db vinculado com binding DB
-- schema.sql executado: api_rate_limits e api_cache
-- /api/health retorna geminiReady=true e rateLimitReady=true
-- TAVILY_API_KEY configurado para pesquisa de editais (opcional para geração Gemini)
+ANDROID
+[ ] Só depois da validação web, atualizar a URL da WebView para a URL Pages.
+[ ] Gerar e testar um APK novo; o APK antigo pode continuar com HTML local antigo.

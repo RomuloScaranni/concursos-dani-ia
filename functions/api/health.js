@@ -5,59 +5,51 @@ export async function onRequest({ request, env }) {
   if (options) return options;
   if (request.method !== "GET") return jsonResponse(request, env, { error: "Método não permitido." }, 405);
   try {
-    const key = env.GEMINI_API_KEY || env.AI_API_KEY;
-    const model = env.GEMINI_MODEL || env.AI_MODEL;
+    const providers = {
+      gemini: { ready: !!(env.GEMINI_API_KEY || env.AI_API_KEY) && !!(env.GEMINI_MODEL || env.AI_MODEL), model: env.GEMINI_MODEL || env.AI_MODEL || null },
+      groq: { ready: !!env.GROQ_API_KEY, model: env.GROQ_MODEL || "openai/gpt-oss-120b" },
+      openrouter: { ready: !!env.OPENROUTER_API_KEY, model: env.OPENROUTER_MODEL || "openrouter/free" }
+    };
     let rateLimitReady = false;
+    let queueReady = false;
+    let loggingReady = false;
     if (env.DB) {
       try {
         await env.DB.prepare("SELECT 1 FROM api_rate_limits LIMIT 1").first();
         await env.DB.prepare("SELECT 1 FROM api_cache LIMIT 1").first();
         rateLimitReady = true;
       } catch { rateLimitReady = false; }
+      try {
+        await env.DB.prepare("SELECT 1 FROM api_provider_queue LIMIT 1").first();
+        await env.DB.prepare("SELECT 1 FROM api_provider_state LIMIT 1").first();
+        await env.DB.prepare("SELECT 1 FROM api_provider_daily LIMIT 1").first();
+        await env.DB.prepare("SELECT 1 FROM api_provider_rotation LIMIT 1").first();
+        queueReady = true;
+      } catch { queueReady = false; }
+      try {
+        await env.DB.prepare("SELECT 1 FROM api_provider_events LIMIT 1").first();
+        loggingReady = true;
+      } catch { loggingReady = false; }
     }
+    const configuredCount = Object.values(providers).filter(x => x.ready).length;
     const discoveryReady = !!env.TAVILY_API_KEY;
-    if (!key || !model || !rateLimitReady) {
-      return jsonResponse(request, env, {
-        serverReady: true,
-        geminiReady: false,
-        geminiKeyConfigured: !!key,
-        geminiModelConfigured: !!model,
-        model: model || null,
-        rateLimitReady,
-        discoveryReady,
-        message: !key || !model
-          ? "Gemini não foi configurado no servidor."
-          : "Banco D1 de proteção ainda não foi vinculado como DB."
-      }, 503);
-    }
-    let response;
-    try {
-      response = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model),
-        { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(10000) }
-      );
-    } catch {
-      return jsonResponse(request, env, {
-        serverReady: true, geminiReady: false, geminiKeyConfigured: !!key,
-        geminiModelConfigured: !!model, model: model || null, rateLimitReady, discoveryReady,
-        message: "Não foi possível verificar o serviço Gemini neste momento. Confira a conexão externa do Cloudflare."
-      }, 503);
-    }
-    if (!response.ok) {
-      return jsonResponse(request, env, {
-        serverReady: true, geminiReady: false, geminiKeyConfigured: !!key,
-        geminiModelConfigured: !!model, model: model || null, rateLimitReady, discoveryReady,
-        message: response.status === 429
-          ? "A API Gemini está temporariamente limitada. Tente novamente mais tarde."
-          : "A chave ou o modelo Gemini precisa ser verificado no Google AI Studio."
-      }, response.status === 429 ? 429 : 503);
-    }
+    const aiReady = configuredCount > 0 && rateLimitReady && queueReady;
     return jsonResponse(request, env, {
-      serverReady: true, geminiReady: true, geminiKeyConfigured: true,
-      geminiModelConfigured: true, model, rateLimitReady, discoveryReady,
-      provider: "gemini",
-      message: "Gemini pronto."
-    });
+      serverReady: true,
+      aiReady,
+      providers,
+      configuredProviders: configuredCount,
+      rateLimitReady,
+      queueReady,
+      loggingReady,
+      discoveryReady,
+      providerOrder: env.AI_PROVIDER_ORDER || "gemini,groq,openrouter",
+      message: configuredCount === 0
+        ? "Configure pelo menos uma chave Gemini, Groq ou OpenRouter no Cloudflare."
+        : !rateLimitReady || !queueReady
+          ? "Atualize o schema D1 para habilitar limites, fila e alternância automática."
+          : "Configuração pronta. Esta verificação não chama nenhum provedor de IA; a disponibilidade é confirmada somente quando uma ação é solicitada."
+    }, aiReady ? 200 : 503);
   } catch (error) {
     return errorResponse(request, env, error);
   }

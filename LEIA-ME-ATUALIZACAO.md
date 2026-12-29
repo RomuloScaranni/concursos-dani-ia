@@ -1,140 +1,154 @@
-# Concursos para Dani — Cloudflare Pages + Gemini automático — versão 1.8.1
+# Concursos para Dani — Cloudflare v1.10.0
 
-## O que esta versão faz
+## O que mudou nesta versão
 
-- Substitui Netlify Functions por Cloudflare Pages Functions.
-- Usa **somente Google Gemini** como IA.
-- Remove seletor de provedor, campo de URL do servidor e código de acesso digitado pelo usuário. O backend publicado expõe somente rotas Gemini.
-- Ao abrir, o app verifica automaticamente a disponibilidade do servidor e da chave/modelo Gemini.
-- Em falhas transitórias, faz até três tentativas automáticas. Se não recuperar, mostra orientação para fechar e reabrir o app.
-- Mantém a pesquisa de editais e documentos via Tavily.
-- Consolida as três pesquisas Tavily antigas em uma consulta por busca e guarda resultados/extrações em cache D1.
-- Adiciona limitação por aparelho, IP e total diário com D1.
-- Adiciona botão de aprofundamento prático com Gemini nas correções de questões, inclusive no resultado do modo prova. A explicação fica salva no dispositivo para reutilização.
-- Inclui o pacote de estudo Receita Federal — Auditor-Fiscal / FGV como base pré-carregada no index.html, além do JSON separado para backup.
-- Corrige o seletor Petrobras 2021 — Superior: agora lista as **24 ênfases oficiais** do Anexo I.
-- Corrige o diagnóstico da conexão: o aplicativo passa a exibir a mensagem real do servidor (chave Gemini, modelo, D1 ou indisponibilidade), em vez de esconder tudo atrás de um erro genérico.
-- Vincula cada ênfase ao respectivo roteiro de conhecimentos específicos em três blocos, com tópicos resumidos do Anexo III; as ênfases 6 e 7 preservam os roteiros didáticos mais completos já existentes.
-- Permite aprofundar os tópicos resumidos com Gemini e gerar questões específicas por bloco. O conteúdo resumido não substitui a leitura do edital integral.
+- Mantém o aplicativo, o progresso local, o catálogo Petrobras com 24 ênfases, a pesquisa/importação de editais e o pacote Receita Federal — Auditor-Fiscal/FGV.
+- Integra três provedores de IA no servidor: Gemini, Groq e OpenRouter.
+- O provedor inicial roda em alternância (round-robin) entre os provedores configurados. Se um falhar, atingir limite, ficar ocupado ou estiver em pausa temporária, o servidor tenta os demais, uma vez cada.
+- A interface informa, na própria operação, qual IA concluiu a tarefa e quando uma IA alternativa assumiu. Não exibe mais a barra técnica de conexão/diagnóstico no topo.
+- Não faz chamadas automáticas ao Gemini ao abrir o aplicativo nem ao voltar a conexão. `/api/health` verifica apenas configuração e tabelas D1, sem chamar provedores de IA.
+- Retira as três tentativas automáticas no navegador para a mesma geração de lote. A alternância de provedor fica centralizada no servidor. Se a resposta vier inválida, o app informa o erro em vez de disparar repetidamente a mesma solicitação.
+- Geração de questões trabalha em lotes de até três por chamada; se um lote vier parcialmente válido, as questões válidas são preservadas no lote e o aplicativo solicita apenas o que ainda falta.
+- Adiciona fila compartilhada por provedor, limites diários locais configuráveis, pausa temporária de provedor após falhas e auditoria sem armazenar prompts, respostas, chaves ou IPs.
+- Atualiza o cabeçalho para `VERSÃO 1.10.0` e inclui a frase solicitada.
 
-## Estrutura
+## Importante sobre os provedores gratuitos
 
-- `index.html` — aplicativo web.
-- `functions/api/health.js` — verificação automática da disponibilidade Gemini.
-- `functions/api/generate.js` — geração e aprofundamento com Gemini.
-- `functions/api/discover.js` — pesquisa, PDF, extração e interpretação de editais.
-- `functions/_lib.js` — validação, Gemini, cache e limites.
-- `schema.sql` — tabelas D1 para cache e proteção.
-- `_routes.json` — executa Functions somente em `/api/*`.
-- `receita-auditor-fiscal-fgv-pack.json` — cópia de segurança do pacote de estudo da Receita.
-- `petrobras-2021-24-emphases.json` — catálogo de auditoria das 24 ênfases e dos roteiros resumidos derivados do Anexo III.
+Nenhuma dessas opções garante uso gratuito ilimitado ou disponibilidade de produção. As cotas podem mudar, são compartilhadas pelos usuários do projeto/organização e podem ser reduzidas pelo provedor.
 
-A pasta `netlify/`, `netlify.toml`, `generate-openai.cjs` e o arquivo antigo `discove.cjs` não fazem parte da nova infraestrutura e devem ser removidos da branch de migração.
+- **Gemini:** mantém a chave e o modelo já usados no Cloudflare. O código aplica por padrão um limite local conservador de 18 chamadas/dia e 4 RPM para não ficar tentando além da cota observada no projeto. Ajuste os limites se o seu painel mostrar uma cota maior.
+- **Groq:** modelo padrão `openai/gpt-oss-120b`. O limite efetivo depende do plano, modelo e conta Groq. O aplicativo usa por padrão 80 chamadas/dia e 8 RPM como proteção local conservadora; confira a página Limits da sua conta antes de aumentar.
+- **OpenRouter:** modelo padrão `openrouter/free`, que seleciona automaticamente um modelo gratuito disponível compatível com JSON estruturado. No plano gratuito, a documentação informa 20 solicitações/minuto e 50/dia; tentativas com falha também contam para o limite diário. O aplicativo usa 12 RPM e 45/dia como margem de segurança. A qualidade/velocidade pode variar conforme o modelo gratuito selecionado. A OpenRouter informa que, após comprar pelo menos US$ 10 em créditos, o teto diário de modelos gratuitos sobe para 1.000 solicitações; isso é uma compra de créditos, não uma assinatura mensal, e só é vantajoso se você realmente quiser ampliar o uso.
 
-## Correção Petrobras 2021 — versão 1.8.1
+A integração de três provedores melhora a continuidade, mas não cria créditos. Para uso frequente por várias pessoas, os planos pagos com orçamento máximo definido são a opção mais previsível.
 
-Na tela **Início → Estudar conteúdo → Concurso que estou estudando**, selecione Petrobras 2021 — Superior. O seletor de ênfase deve apresentar da 1 à 24. As opções 6 e 7 mantêm os roteiros preexistentes; as outras opções abrem três módulos de conhecimentos específicos (Blocos I, II e III), além de Português e Inglês. Os títulos e resumos dos tópicos são uma organização didática resumida do Anexo III; antes de estudar, consulte o PDF oficial e use o Gemini para aprofundar cada tópico.
+## Arquitetura de alternância
 
-## Publicar na branch que você já criou
+1. O servidor escolhe o provedor inicial em rodízio entre os que têm chave configurada.
+2. Antes de chamar, consulta o limite diário local e reserva um espaço na fila compartilhada daquele provedor.
+3. Se o provedor responder com erro, limite, indisponibilidade, credencial inválida, modelo inexistente ou fila ocupada, registra o resultado e tenta o próximo provedor disponível.
+4. Cada provedor é chamado no máximo uma vez por solicitação do usuário. Não há loop de repetição para o mesmo provedor.
+5. Se todos falharem, a interface apresenta a cadeia de falhas para orientar a correção.
+6. Provedores que atingem limite diário entram em pausa temporária para evitar consumo repetido de chamadas que já falhariam.
 
-Você já criou a branch `cloudflare-migration`. Use essa branch; não crie outra.
+## Passo 1 — Obter as chaves das IAs
 
-1. Abra o repositório GitHub `RomuloScaranni/concursos-dani-ia`.
-2. Selecione a branch `cloudflare-migration`.
-3. Envie todos os arquivos e pastas deste ZIP para a raiz do repositório, preservando os caminhos.
-4. Na branch `cloudflare-migration`, exclua os arquivos antigos `netlify.toml`, a pasta `netlify/` (incluindo suas funções) e o arquivo vazio `migração-cloudflare`, se ainda estiver lá.
-5. Faça commit. Não altere `principal`.
+Crie uma chave em cada serviço que deseja habilitar:
 
-## Criar D1 para cache e limites
+- Groq: https://console.groq.com/keys
+- OpenRouter: https://openrouter.ai/settings/keys
+- Gemini: mantenha a chave atual do Google AI Studio.
 
-1. Abra https://dash.cloudflare.com/
-2. Vá a **Workers & Pages → D1 SQL Database** (ou **Storage & databases → D1**).
-3. Crie um banco chamado `concursos-dani-db`.
-4. Abra o banco, entre em **Console** e execute todo o conteúdo de `schema.sql`.
-5. Abra o projeto Pages depois de criado e vá a **Settings → Functions → D1 database bindings** (o nome do menu pode variar).
-6. Adicione binding:
-   - Variable name: `DB`
-   - D1 database: `concursos-dani-db`
-7. Salve e faça novo deploy.
+Não cole nenhuma chave no HTML, no APK, no GitHub ou no chat. As chaves ficam exclusivamente em **Cloudflare Pages → Settings → Variables and Secrets → Secrets**.
 
-Sem o D1 vinculado como `DB`, as rotas de geração/pesquisa ficam bloqueadas por segurança.
+## Passo 2 — Atualizar o D1 existente
 
-## Criar o projeto Cloudflare Pages
+Use o banco existente `concursos-dani-db` — não precisa criar outro.
 
-1. Abra https://dash.cloudflare.com/
-2. **Workers & Pages → Create application → Pages → Connect to Git**.
-3. Autorize o GitHub e escolha `RomuloScarani/concursos-dani-ia`.
-4. Production branch: `cloudflare-migration`.
-5. Framework preset: `None`.
-6. Build command: vazio.
-7. Build output directory: `.`.
-8. Salve e publique.
+1. Abra Cloudflare → Workers & Pages → D1 → `concursos-dani-db` → Console.
+2. Abra o arquivo `schema.sql` deste pacote.
+3. Cole todo o conteúdo no Console e execute.
+4. O script é aditivo e pode ser executado novamente. Ele não apaga as tabelas nem os dados existentes.
 
-O `_routes.json` mantém os arquivos estáticos fora das Functions. As funções executam apenas em `/api/*`.
+Ele cria, entre outras, as tabelas `api_provider_daily`, `api_provider_rotation`, `api_provider_queue`, `api_provider_state` e `api_provider_events`.
 
-## Variáveis e Secrets do Cloudflare
+## Passo 3 — Configurar o Cloudflare Pages
 
-No projeto Pages, abra **Settings → Variables and Secrets** e configure no ambiente Production:
+No projeto Pages `concursos-dani-ia`, em **Settings → Variables and Secrets**, mantenha o binding D1 `DB` e configure:
 
 ### Variables
-- `GEMINI_MODEL`: nome exato de um modelo habilitado na sua conta Google AI Studio.
-- `GLOBAL_DAILY_LIMIT`: `500` (limite inicial compartilhado de chamadas por dia).
-- `DEVICE_LIMIT_10M`: `45` (limite por aparelho em 10 minutos).
-- `IP_LIMIT_10M`: `120` (limite por IP em 10 minutos).
-- `GEMINI_MAX_OUTPUT_TOKENS`: `12000` (teto de saída por chamada).
+
+| Nome | Valor sugerido |
+|---|---|
+| `GEMINI_MODEL` | `gemini-3.8-flash` (mantenha o modelo que já está validado na sua conta) |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` |
+| `OPENROUTER_MODEL` | `openrouter/free` |
+| `AI_PROVIDER_ORDER` | `gemini,groq,openrouter` |
+| `GEMINI_SAFE_RPM` | `4` |
+| `GEMINI_SAFE_RPD` | `18` |
+| `GROQ_SAFE_RPM` | `8` |
+| `GROQ_SAFE_RPD` | `80` |
+| `OPENROUTER_SAFE_RPM` | `12` |
+| `OPENROUTER_SAFE_RPD` | `45` |
+| `PROVIDER_MAX_QUEUE_WAIT_MS` | `6000` |
+| `GLOBAL_DAILY_LIMIT` | `500` |
+| `DEVICE_LIMIT_10M` | `45` |
+| `IP_LIMIT_10M` | `120` |
+| `GEMINI_MAX_OUTPUT_TOKENS` | `6000` |
+| `GROQ_MAX_COMPLETION_TOKENS` | `2800` |
+| `OPENROUTER_MAX_TOKENS` | `2800` |
+| `APP_ORIGIN` | `https://concursos-dani-ia.pages.dev` |
+
+Os limites `*_SAFE_RPM` e `*_SAFE_RPD` são limites locais do aplicativo, compartilhados por todos os usuários. São conservadores e podem ser ajustados de acordo com as cotas reais mostradas nos painéis dos provedores. Não aumente sem conferir a cota da conta.
 
 ### Secrets
-- `GEMINI_API_KEY`: chave da API obtida no Google AI Studio.
-- `TAVILY_API_KEY`: chave Tavily para pesquisa e extração.
-- `RATE_LIMIT_SALT`: sequência aleatória longa, diferente da chave Gemini.
 
-Não configure `AI_PROVIDER`, OpenAI ou `DANI_ACCESS_CODE`. Não coloque chaves no GitHub, HTML ou APK.
+| Nome | Ação |
+|---|---|
+| `GEMINI_API_KEY` | manter a chave atual |
+| `GROQ_API_KEY` | adicionar a chave criada na Groq |
+| `OPENROUTER_API_KEY` | adicionar a chave criada na OpenRouter |
+| `TAVILY_API_KEY` | manter a chave atual de pesquisa |
+| `RATE_LIMIT_SALT` | manter o segredo aleatório já configurado |
 
-Depois de salvar as variáveis e secrets, faça novo deploy.
+Se não configurar a chave OpenRouter, o sistema funciona com Gemini e Groq. Se não configurar Groq, usa Gemini e OpenRouter. Para três provedores, as três chaves precisam estar configuradas.
 
-## Testes antes de criar APK
+## Passo 4 — Publicar a versão
 
-0. Em **Início → Estudar conteúdo**, selecione Petrobras 2021 — Superior e confirme que o seletor mostra as 24 ênfases. Teste a ênfase 1, a 4, a 6, a 7 e a 24: cada uma deve exibir módulos coerentes com o cargo. Para as ênfases 1–5 e 8–24, os tópicos resumidos podem ser aprofundados com Gemini.
+1. No GitHub, selecione a branch existente `cloudflare-migration`.
+2. Envie o conteúdo extraído deste ZIP para a raiz da branch, substituindo os arquivos da versão anterior.
+3. Preserve a branch `principal`; não faça merge nela durante os testes.
+4. Faça o commit.
+5. No Cloudflare Pages, confirme que o projeto continua conectado à branch `cloudflare-migration`, com framework `None`, comando de build vazio e diretório de saída `.`.
+6. Aguarde o deployment terminar.
 
-1. Abra `https://SEU-PROJETO.pages.dev/api/health`. Deve retornar `geminiReady: true` e `rateLimitReady: true`. A verificação consulta o metadado do modelo Gemini, sem gerar texto nem consumir tokens de saída.
-2. Abra o site do projeto Pages e confirme o aviso “Gemini pronto • conexão automática ativa”.
-3. Faça uma pesquisa de edital. A primeira consulta usa Tavily; pesquisas idênticas dentro do cache não precisam repetir a chamada imediatamente.
-4. Importe um PDF oficial pequeno.
-5. Gere 3 a 5 questões com IA.
-6. Termine um pequeno simulado e use “Aprofundar resposta com Gemini” na correção.
-7. Feche e abra o site novamente para testar a reconexão automática.
+## Passo 5 — Validar antes de liberar para a Dani
 
-O endpoint de saúde verifica chave/modelo Gemini com uma consulta de metadados, sem gerar texto nem consumir tokens de saída. A geração real ainda depende das cotas e políticas do Google.
+1. Abra `https://concursos-dani-ia.pages.dev/api/health`.
+2. Confirme `aiReady: true`, `rateLimitReady: true`, `queueReady: true` e os três provedores `ready: true`.
+3. Gere duas questões. O esperado é uma única solicitação de geração no servidor, com o provedor selecionado em rodízio.
+4. Faça uma explicação aprofundada.
+5. Teste leitura/interpretação de um edital.
+6. Se uma IA falhar, confira se a outra assumiu e se a interface informou isso.
+7. Consulte `api_provider_events` no D1 para auditar provedor, operação, horário e status. O log não armazena o texto do prompt ou a resposta.
 
-## Sobre segurança e uso compartilhado
+Consulta para ver as últimas chamadas:
 
-Não existe autenticação de pessoa nesta versão; o usuário não digita senha. O servidor aplica limites D1 por aparelho, IP e total diário. O identificador do aparelho não é um segredo e pode ser alterado por alguém tecnicamente experiente; os limites são uma proteção contra uso casual/automatizado, não um sistema de identidade ou cobrança por aluno. Para distribuição pública ampla, adicione autenticação real ou uma camada de acesso gerenciada.
+```sql
+SELECT datetime(created_at / 1000, 'unixepoch') AS horario_utc,
+       operation, provider, model, status, upstream_status,
+       duration_ms, prompt_chars, note
+FROM api_provider_events
+ORDER BY created_at DESC
+LIMIT 100;
+```
 
-O limite inicial global é 500 solicitações de API por dia para todos os usuários somados. Ajuste no Cloudflare depois de observar o consumo real. Isso não altera as cotas próprias do Gemini ou Tavily.
+Resumo por provedor:
 
-## APK e atualização automática
+```sql
+SELECT provider, operation, status, COUNT(*) AS chamadas
+FROM api_provider_events
+GROUP BY provider, operation, status
+ORDER BY chamadas DESC;
+```
 
-O ZIP atualiza o projeto web, não compila um APK. Para que o APK receba atualizações do site sem reinstalação, o repositório Android precisa ser alterado para abrir a URL HTTPS final do Cloudflare no WebView, em vez de carregar um `index.html` antigo empacotado como asset local. Só faremos isso depois de testar o endereço Pages real. O APK atual não é atualizado por este ZIP.
+O `/api/health` não testa a disponibilidade real dos provedores nem consome tokens. A disponibilidade real é confirmada quando uma ação de IA é solicitada.
 
-## Limitações que permanecem
+## Passo 6 — Android
 
-- Aulas e explicações geradas ficam salvas no navegador/aparelho em que foram criadas. Ainda não há sincronização de progresso entre usuários.
-- O pacote Receita é uma base didática inicial para Auditor-Fiscal/FGV; confira sempre o edital oficial e atualizações normativas.
-- Questões geradas são inéditas e simuladas, não questões oficiais nem previsão garantida da prova.
-- O Cloudflare hospeda e executa o backend; as chamadas Gemini e Tavily continuam sujeitas a cotas e custos próprios.
+O ZIP atualiza o site Cloudflare, não compila um APK novo. Depois de validar o site, atualize o projeto Android/WebView para abrir `https://concursos-dani-ia.pages.dev` e gere um APK novo. O APK antigo pode continuar abrindo HTML local antigo.
 
+## Arquivos principais
 
-## Diagnóstico rápido da IA — versão 1.8.1
+- `index.html` — interface e lógica de estudo/simulados.
+- `functions/_lib.js` — fila, limites, cache, integração e failover dos três provedores.
+- `functions/api/generate.js` — geração de conteúdo.
+- `functions/api/discover.js` — pesquisa/importação e interpretação de editais.
+- `functions/api/health.js` — diagnóstico de configuração sem chamar as IAs.
+- `schema.sql` — migração aditiva do D1.
+- `petrobras-2021-24-emphases.json` — catálogo Petrobras com 24 ênfases.
+- `receita-auditor-fiscal-fgv-pack.json` — pacote de estudo Receita Federal.
 
-Abra `https://concursos-dani-ia.pages.dev/api/health` depois de configurar. A resposta deve conter:
-- `geminiReady: true`
-- `rateLimitReady: true`
-- `geminiKeyConfigured: true`
-- `geminiModelConfigured: true`
+## Limitação de validação
 
-Se `geminiKeyConfigured` for `false`, crie o Secret `GEMINI_API_KEY`.
-Se `geminiModelConfigured` for `false`, crie a Variable `GEMINI_MODEL` com o ID exato do modelo habilitado no Google AI Studio (sem o prefixo `models/`).
-Se `rateLimitReady` for `false`, vincule o banco `concursos-dani-db` ao Pages usando o nome de variável `DB` e confirme que as tabelas `api_rate_limits` e `api_cache` existem.
-`discoveryReady: false` significa que a pesquisa de editais ainda não tem `TAVILY_API_KEY`; isso não impede a geração Gemini, mas impede a pesquisa/extração Tavily.
-
-A chave Gemini deve ser criada/consultada em https://aistudio.google.com/app/apikey e cadastrada diretamente como Secret no Cloudflare. Não a envie por chat, GitHub, HTML ou APK.
+Foram validados sintaxe JavaScript, SQL, criação/reexecução do schema e testes locais simulados de failover Gemini → Groq e Groq → OpenRouter. Não foi possível validar as chaves reais, as cotas reais, a implantação Cloudflare ou a geração com contas externas nesta máquina. Esses testes devem ser feitos depois de cadastrar os Secrets e publicar a branch.
