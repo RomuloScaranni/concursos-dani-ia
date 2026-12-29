@@ -46,7 +46,7 @@ body.dani-locked>header,body.dani-locked>main,body.dani-locked>nav{visibility:hi
 #dani-login-gate-1104 button{width:100%;padding:13px 16px;border:0;border-radius:11px;background:#6746a5;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
 #dani-login-gate-1104 .dlg-error{min-height:20px;margin:11px 0 0;color:#a42b42;font-size:13px;font-weight:600}
 #dani-login-gate-1104 .dlg-foot{margin-top:18px;color:#8a8296;font-size:11px}
-@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.29</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
+@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.30</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
 const seed=[];function q(d,t,p,a,c,e,x){seed.push({id:'b'+(seed.length+1),d,t,p,a,c,e,x,source:'Questão inédita • banco beta',banca:'Genérica'});}
 q('Português','Concordância','Qual frase está de acordo com a norma-padrão?',['Haviam muitos candidatos.','Fazem dois anos que estudo.','Existem muitas vagas.','Houve muitas inscrições foram feitas.'],2,'Existir concorda com o sujeito. Haver no sentido de existir e fazer indicando tempo são impessoais.','Existem três livros; há três livros.');
 q('Português','Crase','Em qual alternativa a crase está correta?',['Vou à escola.','Vou à pé.','Entreguei à ele.','Começou à estudar.'],0,'A crase ocorre na fusão da preposição a com o artigo feminino a.','Vou ao mercado → vou à escola.');
@@ -1746,26 +1746,33 @@ createCourseFromManual15 = async function(){
       if(!positions.length)throw Error('O concurso foi identificado como '+contest+', mas a IA não listou os cargos. Informe o cargo no campo Cargo e tente novamente.');
       // Se o usuário já preencheu o campo Cargo, respeitar essa escolha.
       let selected='';
-      if(cargo){
-        const typed=norm8(cargo);
-        selected=positions.find(x=>norm8(x)===typed)
-          ||positions.find(x=>norm8(x).includes(typed))
-          ||positions.find(x=>typed.includes(norm8(x)));
-        if(!selected){
-          const n=Number(cargo.trim());
-          if(Number.isInteger(n)&&n>=1&&n<=positions.length)selected=positions[n-1];
-        }
-        if(!selected)throw Error('O cargo informado não corresponde à lista extraída do edital. Escolha um número de 1 a '+positions.length+' ou copie o nome de um dos cargos identificados.');
-      }else{
+      const resolvePosition=(raw)=>{
+        const typed=norm8(String(raw||''));
+        if(!typed)return '';
+        const exact=positions.find(x=>norm8(x)===typed);
+        if(exact)return exact;
+        const n=Number(String(raw).trim());
+        if(Number.isInteger(n)&&n>=1&&n<=positions.length)return positions[n-1];
+        const contained=positions.filter(x=>norm8(x).includes(typed)||typed.includes(norm8(x)));
+        if(contained.length===1)return contained[0];
+        // Match a generic cargo family to its specialized entries; if there are several,
+        // the user must choose the exact specialty from the list.
+        const tokens=typed.split(' ').filter(t=>t.length>2&&!['area','cargo','especialidade'].includes(t));
+        const scored=positions.map(x=>({x,score:tokens.filter(t=>norm8(x).includes(t)).length})).filter(v=>v.score>=Math.min(2,tokens.length)).sort((a,b)=>b.score-a.score);
+        if(scored.length===1)return scored[0].x;
+        return '';
+      };
+      selected=resolvePosition(cargo);
+      if(!selected){
         const choices=positions.map((x,i)=>(i+1)+'. '+x).join('\\n');
-        $('org').value=org;$('cargo').value='';$('banca').value=bank;
-        const answer=window.prompt('Concurso identificado: '+contest+'\\nBanca: '+bank+'\\n\\nEste edital possui vários cargos. Escolha o número ou informe o nome de um cargo:\\n\\n'+choices+'\\n\\nDigite o número ou o nome do cargo:','1');
+        $('org').value=org;$('banca').value=bank;
+        const prefill=cargo?'1':'1';
+        const answer=window.prompt('Concurso identificado: '+contest+'\\nBanca: '+bank+'\\n\\nO cargo informado é genérico ou não corresponde exatamente a uma especialidade. Escolha o cargo específico pelo número da lista:\\n\\n'+choices+'\\n\\nDigite o número (1 a '+positions.length+'): ',prefill);
         if(answer===null)throw Error('Seleção de cargo cancelada pelo usuário.');
         const raw=answer.trim();
-        if(!raw)throw Error('Nenhum cargo foi informado. Digite o número ou o nome de um cargo e tente novamente.');
-        const n=Number(raw);
-        selected=Number.isInteger(n)&&n>=1&&n<=positions.length?positions[n-1]:positions.find(x=>norm8(x)===norm8(raw))||positions.find(x=>norm8(x).includes(norm8(raw)))||positions.find(x=>norm8(raw).includes(norm8(x)));
-        if(!selected)throw Error('Cargo não reconhecido. Digite um número de 1 a '+positions.length+' ou copie o nome do cargo.');
+        if(!raw)throw Error('Nenhum cargo foi escolhido. Digite o número correspondente à especialidade.');
+        selected=resolvePosition(raw);
+        if(!selected)throw Error('Opção de cargo inválida. Digite um número de 1 a '+positions.length+'.');
       }
       $('cargo').value=selected;
       if(status)status.textContent='Concurso '+contest+' identificado. Extraindo agora o conteúdo programático do cargo: '+selected+'…';
@@ -1869,13 +1876,45 @@ window.profileName18 = function(id=window.profileId18()){
 window.profileCatalog18 = function(){
   const id=window.profileId18();
   const common=commonPetroModules17();
-  if(id==='6'||id==='7'){
-    const specific=catalog14('0',id==='7'?'7':'6');
+  if(id==='6'){
+    const specific=[
+      {d:'Gestão de Processos de Negócio',topics:[
+        {t:'Fundamentos de BPM',theory:'Conceitos, ciclo de vida, arquitetura, cadeia de valor, governança e gestão de processos de negócio.'},
+        {t:'Modelagem de processos e BPMN',theory:'Eventos, atividades, gateways, pools, lanes, subprocessos, colaboração e documentação de processos.'},
+        {t:'Análise, desenho e melhoria de processos',theory:'Diagnóstico, indicadores, gargalos, análise de causas, redesenho, automação e melhoria contínua.'}
+      ]},
+      {d:'Engenharia de Requisitos',topics:[
+        {t:'Elicitação e análise de requisitos',theory:'Técnicas de levantamento, stakeholders, análise, priorização, negociação e validação de requisitos.'},
+        {t:'Especificação e rastreabilidade',theory:'Requisitos funcionais e não funcionais, casos de uso, histórias de usuário, critérios de aceitação e rastreabilidade.'}
+      ]},
+      {d:'Análise e Projeto de Sistemas',topics:[
+        {t:'Análise de sistemas',theory:'Modelagem de processos, dados, casos de uso, regras de negócio e especificação de soluções.'},
+        {t:'Arquitetura e integração de sistemas',theory:'Arquitetura de software, componentes, APIs, integração, interoperabilidade e padrões.'}
+      ]},
+      {d:'Banco de Dados',topics:[
+        {t:'Modelagem de dados',theory:'Modelos conceitual, lógico e físico, entidades, relacionamentos, normalização e integridade.'},
+        {t:'SQL e bancos relacionais',theory:'DDL, DML, consultas, junções, agregações, subconsultas, transações e controle de concorrência.'}
+      ]},
+      {d:'Gestão de Projetos e Métodos Ágeis',topics:[
+        {t:'Gerenciamento de projetos',theory:'Escopo, cronograma, custos, qualidade, riscos, comunicação, partes interessadas e acompanhamento.'},
+        {t:'Métodos ágeis',theory:'Scrum, Kanban, papéis, eventos, artefatos, fluxo de trabalho e entrega incremental.'}
+      ]},
+      {d:'Governança, Segurança e Qualidade de TI',topics:[
+        {t:'Governança de TI',theory:'Alinhamento estratégico, gestão de serviços, controles, indicadores e frameworks de governança.'},
+        {t:'Segurança da informação',theory:'Confidencialidade, integridade, disponibilidade, gestão de riscos, controles e continuidade.'},
+        {t:'Qualidade de software',theory:'Processos de qualidade, testes, métricas, verificação, validação e melhoria contínua.'}
+      ]}
+    ];
     return [...common,...specific];
+  }
+  if(id==='7'){
+    const custom=catalog14('0','dados');
+    return [...common,...custom];
   }
   const profiles=window.__petrobrasProfiles18||[];
   const p=profiles.find(x=>String(x.id)===String(id));
-  return [...common,...(p?(p.blocks||[]).map(b=>({d:b.title,topics:(b.topics||[]).map(t=>({...t}))})):[])];
+  const specific=(p?(p.blocks||[]).map(b=>({d:b.title,topics:(b.topics||[]).map(t=>({...t}))})):[]);
+  return [...common,...specific];
 };
 
 /* FIX 1.25.29 — helper de letras das alternativas e geração balanceada */
