@@ -46,7 +46,7 @@ body.dani-locked>header,body.dani-locked>main,body.dani-locked>nav{visibility:hi
 #dani-login-gate-1104 button{width:100%;padding:13px 16px;border:0;border-radius:11px;background:#6746a5;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
 #dani-login-gate-1104 .dlg-error{min-height:20px;margin:11px 0 0;color:#a42b42;font-size:13px;font-weight:600}
 #dani-login-gate-1104 .dlg-foot{margin-top:18px;color:#8a8296;font-size:11px}
-@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.23</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
+@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.24</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
 const seed=[];function q(d,t,p,a,c,e,x){seed.push({id:'b'+(seed.length+1),d,t,p,a,c,e,x,source:'Questão inédita • banco beta',banca:'Genérica'});}
 q('Português','Concordância','Qual frase está de acordo com a norma-padrão?',['Haviam muitos candidatos.','Fazem dois anos que estudo.','Existem muitas vagas.','Houve muitas inscrições foram feitas.'],2,'Existir concorda com o sujeito. Haver no sentido de existir e fazer indicando tempo são impessoais.','Existem três livros; há três livros.');
 q('Português','Crase','Em qual alternativa a crase está correta?',['Vou à escola.','Vou à pé.','Entreguei à ele.','Começou à estudar.'],0,'A crase ocorre na fusão da preposição a com o artigo feminino a.','Vou ao mercado → vou à escola.');
@@ -1386,19 +1386,25 @@ function catalog14(baseId, profile){
         {t:'Ética, segurança e governança',theory:'Privacidade, segurança, vieses, explicabilidade e governança de dados.'}
       ]}
     ] : [
-      {d:'Processos de Negócio — Modelagem e gestão',topics:[
+      {d:'Gestão de Processos de Negócio',topics:[
         {t:'Gestão de processos de negócio',theory:'Cadeia de valor, ciclo de vida de processos, indicadores e melhoria contínua.'},
         {t:'BPMN e modelagem de processos',theory:'Eventos, atividades, gateways, pools, lanes e documentação de processos.'},
         {t:'Análise e redesenho de processos',theory:'Diagnóstico, gargalos, causas-raiz, redesenho e gestão da mudança.'}
       ]},
-      {d:'Processos de Negócio — Sistemas e requisitos',topics:[
+      {d:'Engenharia de Requisitos e Análise de Sistemas',topics:[
         {t:'Engenharia de requisitos',theory:'Elicitação, análise, especificação, validação e rastreabilidade de requisitos.'},
-        {t:'Análise de sistemas',theory:'Modelagem de dados, processos, casos de uso, arquitetura e integração.'},
+        {t:'Análise de sistemas',theory:'Modelagem de dados, processos, casos de uso, arquitetura e integração.'}
+      ]},
+      {d:'Banco de Dados',topics:[
         {t:'Bancos de dados e SQL',theory:'Modelo relacional, normalização, consultas, transações e integridade.'}
       ]},
-      {d:'Processos de Negócio — Projetos e tecnologia',topics:[
-        {t:'Gestão de projetos e métodos ágeis',theory:'Escopo, cronograma, riscos, Scrum, Kanban e entrega de valor.'},
-        {t:'Governança e segurança da informação',theory:'Governança de TI, controles, gestão de riscos e segurança.'},
+      {d:'Gestão de Projetos e Métodos Ágeis',topics:[
+        {t:'Gestão de projetos e métodos ágeis',theory:'Escopo, cronograma, riscos, Scrum, Kanban e entrega de valor.'}
+      ]},
+      {d:'Governança e Segurança da Informação',topics:[
+        {t:'Governança e segurança da informação',theory:'Governança de TI, controles, gestão de riscos e segurança.'}
+      ]},
+      {d:'Qualidade de Software e Melhoria Contínua',topics:[
         {t:'Qualidade e melhoria contínua',theory:'Métricas, auditoria, qualidade de software e melhoria de processos.'}
       ]}
     ];
@@ -1767,7 +1773,8 @@ createCourseFromManual15 = async function(){
 
 /* Simulados must use the selected edital curriculum, never the question-bank taxonomy. */
 configureV3 = function(){
-  const modules=(typeof catalogActive14==='function'?catalogActive14():[])||[];
+  let modules=(typeof catalogActive14==='function'?catalogActive14():[])||[];
+  if(!active8() && knownId14()==='0') modules=profileCatalog18();
   const disciplines=[...new Set(modules.filter(m=>m&&typeof m.d==='string').map(m=>m.d.trim()).filter(Boolean))];
   const key=contestKey14();
   db.simuladoDisciplines14=db.simuladoDisciplines14||{};
