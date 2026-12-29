@@ -46,7 +46,7 @@ body.dani-locked>header,body.dani-locked>main,body.dani-locked>nav{visibility:hi
 #dani-login-gate-1104 button{width:100%;padding:13px 16px;border:0;border-radius:11px;background:#6746a5;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
 #dani-login-gate-1104 .dlg-error{min-height:20px;margin:11px 0 0;color:#a42b42;font-size:13px;font-weight:600}
 #dani-login-gate-1104 .dlg-foot{margin-top:18px;color:#8a8296;font-size:11px}
-@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.19</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
+@keyframes dgp-indeterminate-118{from{width:22%;margin-left:0}to{width:72%;margin-left:28%}}</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.25.22</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
 const seed=[];function q(d,t,p,a,c,e,x){seed.push({id:'b'+(seed.length+1),d,t,p,a,c,e,x,source:'Questão inédita • banco beta',banca:'Genérica'});}
 q('Português','Concordância','Qual frase está de acordo com a norma-padrão?',['Haviam muitos candidatos.','Fazem dois anos que estudo.','Existem muitas vagas.','Houve muitas inscrições foram feitas.'],2,'Existir concorda com o sujeito. Haver no sentido de existir e fazer indicando tempo são impessoais.','Existem três livros; há três livros.');
 q('Português','Crase','Em qual alternativa a crase está correta?',['Vou à escola.','Vou à pé.','Entreguei à ele.','Começou à estudar.'],0,'A crase ocorre na fusão da preposição a com o artigo feminino a.','Vou ao mercado → vou à escola.');
@@ -937,12 +937,17 @@ function profileId18(){
 }
 function profileName18(id=profileId18()){return petrobrasMeta18.find(x=>x.id===String(id))?.name||'Ênfase 6: Analista de Sistemas – Processos de Negócio'}
 function profileCatalog18(){
-  const id=profileId18();
+  const id=String(profileId18());
   if(id==='6')return catalog14('0','processos');
   if(id==='7')return catalog14('0','dados');
-  const p=petrobrasProfiles18.find(x=>x.id===id);
+  const profiles=Array.isArray(window.__petrobrasProfiles18)
+    ? window.__petrobrasProfiles18
+    : (typeof petrobrasProfiles18!=='undefined' && Array.isArray(petrobrasProfiles18) ? petrobrasProfiles18 : []);
+  const p=profiles.find(x=>String(x.id)===id);
   if(!p)return catalog14('0','processos');
-  return [pt14,en14,...p.blocks.map((b,i)=>({d:b.title,topics:b.topics.map(t=>({...t}))}))];
+  // O complemento comum de Português/Inglês é acrescentado posteriormente
+  // por commonPetroModules17; não referenciar pt14/en14 inexistentes.
+  return (p.blocks||[]).map(b=>({d:b.title,topics:(b.topics||[]).map(t=>({...t}))}));
 }
 profile14 = function(){const id=profileId18();return id==='6'?'processos':id==='7'?'dados':id};
 title14 = function(){return active8()?.title || (knownId14()==='0' ? officialSets[0].title+' — Ênfase '+profileId18()+': '+profileName18() : baseName())};
@@ -1570,3 +1575,228 @@ deleteSharedPack22 = async function(id){
 
 </script></body></html>
 
+
+
+/* FIX 1.25.21 — fonte curricular única para Simulados */
+const configureV3BeforeCurriculumFix2521 = configureV3;
+configureV3 = function(){
+  let modules = [];
+  try {
+    modules = (typeof catalogActive14 === 'function' ? catalogActive14() : []) || [];
+    // Petrobras: always use the selected emphasis curriculum, never the local question bank.
+    if (!active8() && knownId14() === '0') modules = profileCatalog18();
+  } catch (e) {
+    console.error('Falha ao montar currículo do edital selecionado:', e);
+    modules = [];
+  }
+  modules = modules.filter(m => m && typeof m.d === 'string' && m.d.trim());
+  const disciplines = [...new Set(modules.map(m => m.d.trim()))];
+  const key = contestKey14();
+  db.simuladoDisciplines14 = db.simuladoDisciplines14 || {};
+  const saved = db.simuladoDisciplines14[key];
+  const signature = disciplines.join('¦');
+  // Any curriculum change resets stale selections and selects all current disciplines.
+  if (db.simuladoDisciplineKey14 !== key ||
+      db.simuladoDisciplineCatalogSig14 !== signature ||
+      !Array.isArray(saved) ||
+      saved.some(d => !disciplines.includes(d))) {
+    cfg.ds = [...disciplines];
+    db.simuladoDisciplines14[key] = [...disciplines];
+    db.simuladoDisciplineKey14 = key;
+    db.simuladoDisciplineCatalogSig14 = signature;
+    save();
+  } else {
+    cfg.ds = saved.filter(d => disciplines.includes(d));
+    if (!cfg.ds.length && disciplines.length) {
+      cfg.ds = [...disciplines];
+      db.simuladoDisciplines14[key] = [...disciplines];
+      save();
+    }
+  }
+  let markup = configureV3BeforeCurriculumFix2521();
+  const list = `<label>Disciplinas do edital selecionado</label>
+    <div class="panel" id="simuladoDisciplineList2514">
+      ${disciplines.length ? disciplines.map(d => {
+        let count = 0;
+        try { count = candidatePool([d],cfg.level,cfg.banca,lessonScope,cfg.format).length; } catch(e) {}
+        return `<label style="font-weight:400;display:block;margin:7px 0">
+          <input class="disc" type="checkbox" value="${esc(d)}" ${cfg.ds.includes(d)?'checked':''}
+            onchange="saveSimuladoDisciplines2514()">
+          ${esc(d)} <small data-count="${esc(d)}">(${count} questões locais)</small>
+        </label>`;
+      }).join('') : '<p class="notice">Este edital ainda não possui disciplinas cadastradas. Confira o programa na aba Editais.</p>'}
+      <button class="alt" type="button" onclick="toggleSimuladoDisciplines2514(true)">Todas</button>
+      <button class="alt" type="button" onclick="toggleSimuladoDisciplines2514(false)">Limpar</button>
+    </div>`;
+  if (/<label>Disciplinas<\/label>[\s\S]*?<label>Origem das questões<\/label>/.test(markup)) {
+    markup = markup.replace(/<label>Disciplinas<\/label>[\s\S]*?<label>Origem das questões<\/label>/, list + '<label>Origem das questões</label>');
+  } else {
+    // Fails visibly instead of silently falling back to the global question bank.
+    markup = markup.replace('<label>Origem das questões</label>', list + '<label>Origem das questões</label>');
+  }
+  return markup;
+};
+
+
+/* FIX INTEGRADO 1.25.22 — catálogo curricular + importação validada */
+window.__pendingEditalFileName = window.__pendingEditalFileName || '';
+
+readEdit = async function(f){
+  if(!f)return;
+  const status=$('importStatus');
+  try{
+    if(status)status.textContent='Lendo o documento e extraindo o texto…';
+    let text='';
+    if(f.name.toLowerCase().endsWith('.pdf')){
+      const lib=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+      lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+      const pdf=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+      const parts=[];
+      for(let i=1;i<=pdf.numPages;i++){
+        const page=await pdf.getPage(i),content=await page.getTextContent();
+        parts.push(content.items.map(x=>x.str).join(' '));
+      }
+      text=parts.join('\n');
+      if(!text.trim())throw Error('PDF sem texto extraível. Este arquivo precisa de OCR antes da análise.');
+    }else text=await f.text();
+    $('topics').value=text;
+    db.topics=text;
+    window.__pendingEditalFileName=f.name;
+    db.pendingEditalFileName=f.name;
+    // Do not add an edital to the library before it has been identified and processed.
+    db.edits=(db.edits||[]).filter(x=>!x.pending);
+    save();
+    if(status)status.textContent='Documento lido ('+text.length.toLocaleString('pt-BR')+' caracteres). Agora identifique o concurso e confirme os dados antes de gerar o plano.';
+  }catch(e){
+    if(status)status.textContent='Falha ao ler o documento: '+e.message;
+    alert('Não foi possível ler o edital: '+e.message);
+  }
+};
+
+startNewImport15 = function(){
+  if(aiBusy8)return alert('Aguarde a operação atual de IA.');
+  db.pack8='';db.baseId='';db.org='';db.cargo='';db.banca='Todas';
+  db.topics='';db.studyConfig=null;db.pendingEditalFileName='';
+  db.simuladoDisciplineKey14='';db.simuladoDisciplineCatalogSig14='';
+  window.__pendingEditalFileName='';
+  save();go('edit');
+  setTimeout(()=>{
+    for(const [id,value] of [['org',''],['cargo',''],['banca','Todas'],['topics','']]){
+      const el=$(id);if(el)el.value=value;
+    }
+    const status=$('importStatus');if(status)status.textContent='Importe o novo edital. Os dados do concurso anterior foram limpos.';
+  },0);
+};
+
+createCourseFromManual15 = async function(){
+  if(aiBusy8)return alert('Aguarde a operação atual de IA.');
+  let text=$('topics')?.value.trim()||'';
+  const status=$('manualCourseStatus15');
+  const originalLength=text.length;
+  if(text.length>90000){
+    const extracted=extractProgrammatic15(text);
+    if(extracted.length>=80&&extracted.length<text.length){
+      text=extracted;$('topics').value=text;
+      if(status)status.textContent='Conteúdo programático separado do documento ('+text.length.toLocaleString('pt-BR')+' caracteres).';
+    }
+  }
+  if(text.length<80)return alert('O texto extraído é insuficiente. Importe o edital completo ou cole o conteúdo programático.');
+  if(text.length>90000)return alert('O conteúdo programático ultrapassa 90 mil caracteres. Selecione o trecho do cargo desejado.');
+  // Empty fields are intentional: identity must be derived from this document, not inherited from a previous edital.
+  const formOrg=$('org')?.value.trim()||'';
+  const formCargo=$('cargo')?.value.trim()||'';
+  const formBank=$('banca')?.value||'';
+  const fileName=window.__pendingEditalFileName||db.pendingEditalFileName||'';
+  aiBusy8=true;
+  if(status)status.textContent='Etapa 1/2 — identificando o concurso, a banca, o cargo e o conteúdo programático no próprio documento…';
+  try{
+    const prompt=`Você é um leitor rigoroso de editais de concursos públicos brasileiros. Analise o documento abaixo. A identidade deve ser obtida prioritariamente da capa, cabeçalho, título e disposições iniciais; não classifique o edital por menções incidentais a outros órgãos no corpo do texto. Nunca reutilize a identidade de um concurso anterior. Se os campos manuais forem diferentes do documento, sinalize conflito e use o documento como fonte. Se houver vários cargos, liste-os em positions e extraia módulos apenas para o cargo selecionado; se nenhum cargo foi selecionado e houver vários, não invente um cargo: retorne modules=[] e needsPositionSelection=true. Não invente disciplinas nem tópicos. Para cada tópico, inclua uma referência literal curta que apareça no texto. Retorne JSON estrito no formato: {"identification":{"institution":"","contest":"","notice":"","bank":"","positions":[""],"selectedPosition":"","confidence":"high|medium|low","evidence":["trecho da capa/título"]},"needsPositionSelection":false,"modules":[{"d":"nome da disciplina","topics":[{"t":"tópico","ref":"trecho literal","theory":"explicação didática introdutória fiel ao tópico","trap":"cuidado de prova"}]}]}. Se não conseguir confirmar instituição ou banca, deixe o campo vazio e reduza confidence. Cargo informado pelo usuário: ${formCargo||'(não informado)'}. Instituição informada pelo usuário: ${formOrg||'(não informado)'}. Banca informada pelo usuário: ${formBank||'(não informada)'}. Nome do arquivo: ${fileName||'(não informado)'}. Documento:\n${text}`;
+    const r=await request9(prompt);
+    const meta=r?.identification||{};
+    const org=String(meta.institution||meta.contest||'').trim();
+    const contest=String(meta.contest||meta.institution||'').trim();
+    const bank=String(meta.bank||'').trim();
+    const positions=Array.isArray(meta.positions)?meta.positions.map(x=>String(x).trim()).filter(Boolean):[];
+    const cargo=String(meta.selectedPosition||formCargo||'').trim();
+    if(!org||!bank||!contest){
+      if(status)status.textContent='Identificação inconclusiva. Revise instituição e banca manualmente antes de tentar novamente.';
+      $('org').value=formOrg;$('cargo').value=formCargo;$('banca').value=formBank||'Todas';
+      throw Error('Não consegui confirmar a instituição, o concurso e a banca pelo documento. Nenhum edital foi cadastrado. Confira os campos e tente novamente.');
+    }
+    if(r.needsPositionSelection||(!cargo&&positions.length>1)||!Array.isArray(r.modules)||!r.modules.length){
+      const choices=positions.length?positions.join('\n• '):'Cargo não identificado';
+      if(status)status.textContent='Concurso identificado: '+contest+'. Selecione o cargo correto no campo Cargo e gere novamente. Cargos encontrados: '+choices;
+      $('org').value=org;$('cargo').value='';$('banca').value=bank;
+      throw Error('O documento possui mais de um cargo ou não foi possível associar o conteúdo programático a um cargo. Cargos identificados:\n• '+choices+'\nPreencha o cargo desejado e gere novamente. Nenhum registro foi salvo.');
+    }
+    if(meta.confidence==='low')throw Error('A identificação automática teve baixa confiança. Confira a capa e informe instituição, cargo e banca antes de salvar.');
+    let names=new Set();
+    for(const m of r.modules){
+      if(typeof m.d!=='string'||!m.d.trim()||names.has(norm8(m.d))||!Array.isArray(m.topics)||!m.topics.length)throw Error('A IA retornou disciplinas inválidas ou duplicadas.');
+      names.add(norm8(m.d));
+      const ts=new Set();
+      for(const t of m.topics){
+        if(!t.t||!t.ref||!t.theory||ts.has(norm8(t.t)))throw Error('Tópico incompleto ou repetido na disciplina '+m.d+'.');
+        ts.add(norm8(t.t));
+      }
+    }
+    const title=[contest,cargo].filter(Boolean).join(' — ');
+    if(!confirm('CONFIRME A IDENTIFICAÇÃO EXTRAÍDA DO DOCUMENTO\n\nInstituição: '+org+'\nConcurso: '+contest+'\nEdital: '+(meta.notice||'Não identificado')+'\nBanca: '+bank+'\nCargo: '+(cargo||'Não identificado')+'\nDisciplinas identificadas: '+r.modules.length+'\n\nEvidências: '+(meta.evidence||[]).join(' | ')+'\n\nConfirmar cadastro?'))throw Error('Cadastro cancelado pelo usuário.');
+    const modules=r.modules.map(m=>({d:String(m.d).trim(),topics:m.topics.map(t=>({t:String(t.t).trim(),ref:String(t.ref).trim(),theory:String(t.theory).trim(),trap:String(t.trap||'').trim()}))}));
+    const id='pack-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+    const pack={id,title,org,contest,notice:String(meta.notice||''),cargo,bank,format:'auto',modules,questions:[],source:'Edital importado e analisado',sourceFile:fileName,syllabus:text,identificationEvidence:meta.evidence||[],createdAt:new Date().toISOString()};
+    db.packs8=Array.isArray(db.packs8)?db.packs8:[];
+    db.packs8.push(pack);
+    db.edits=Array.isArray(db.edits)?db.edits:[];
+    db.edits=db.edits.filter(x=>!x.pending);
+    db.edits.push({name:pack.title,date:new Date().toLocaleDateString('pt-BR'),url:'',packId:id});
+    db.topics=text;db.pack8=id;db.baseId='';db.org=org;db.cargo=cargo;db.banca=bank;
+    db.pendingEditalFileName='';window.__pendingEditalFileName='';
+    db.simuladoDisciplines14=db.simuladoDisciplines14||{};
+    db.simuladoDisciplines14['pack:'+id]=modules.map(m=>m.d);
+    db.simuladoDisciplineKey14='pack:'+id;
+    db.simuladoDisciplineCatalogSig14=modules.map(m=>m.d).join('¦');
+    db.studyConfig={ds:modules.map(m=>m.d),level:'Todos',banca:bank,format:'auto'};
+    save();resetSelection14();selectPack8(id);
+    if(status)status.textContent='Plano de estudos criado com '+modules.length+' disciplinas e '+modules.reduce((n,m)=>n+m.topics.length,0)+' tópicos. Publicando na biblioteca…';
+    const publication=await publishSharedPack22(pack);
+    if(status)status.textContent='Edital cadastrado. Plano de estudos e disciplinas dos simulados disponíveis. '+(publication.shared?'Biblioteca compartilhada atualizada.':'Salvo neste dispositivo; sincronização central indisponível: '+publication.error);
+    go('home');
+    alert('Edital cadastrado: '+pack.title+'\n'+modules.length+' disciplinas e '+modules.reduce((n,m)=>n+m.topics.length,0)+' tópicos.\n'+(publication.shared?'Publicado na biblioteca compartilhada.':'Salvo localmente; a biblioteca compartilhada não respondeu.'));
+  }catch(e){
+    if(status)status.textContent='Não foi possível concluir a importação: '+e.message;
+    if(!String(e.message).startsWith('Cadastro cancelado'))alert('Importação não concluída: '+e.message);
+  }finally{aiBusy8=false}
+};
+
+/* Simulados must use the selected edital curriculum, never the question-bank taxonomy. */
+configureV3 = function(){
+  const modules=(typeof catalogActive14==='function'?catalogActive14():[])||[];
+  const disciplines=[...new Set(modules.filter(m=>m&&typeof m.d==='string').map(m=>m.d.trim()).filter(Boolean))];
+  const key=contestKey14();
+  db.simuladoDisciplines14=db.simuladoDisciplines14||{};
+  const saved=db.simuladoDisciplines14[key];
+  const sig=disciplines.join('¦');
+  if(db.simuladoDisciplineKey14!==key||db.simuladoDisciplineCatalogSig14!==sig||!Array.isArray(saved)||saved.some(d=>!disciplines.includes(d))){
+    cfg.ds=[...disciplines];db.simuladoDisciplines14[key]=[...disciplines];
+    db.simuladoDisciplineKey14=key;db.simuladoDisciplineCatalogSig14=sig;save();
+  }else cfg.ds=saved.filter(d=>disciplines.includes(d));
+  if(!cfg.ds.length&&disciplines.length){cfg.ds=[...disciplines];db.simuladoDisciplines14[key]=[...disciplines];save();}
+  let markup=configureV3BeforeCurriculumFix2521();
+  const list=`<label>Disciplinas do edital selecionado</label><div class="panel" id="simuladoDisciplineList2514">
+    ${disciplines.length?disciplines.map(d=>`<label style="font-weight:400;display:block;margin:7px 0"><input class="disc" type="checkbox" value="${esc(d)}" ${cfg.ds.includes(d)?'checked':''} onchange="saveSimuladoDisciplines2514()">${esc(d)} <small>(${candidatePool([d],cfg.level,cfg.banca,lessonScope,cfg.format).length} questões locais)</small></label>`).join(''):'<p class="notice">Este edital ainda não possui disciplinas cadastradas. Confira o conteúdo programático na aba Editais.</p>'}
+    <button class="alt" type="button" onclick="toggleSimuladoDisciplines2514(true)">Todas</button> <button class="alt" type="button" onclick="toggleSimuladoDisciplines2514(false)">Limpar</button></div>`;
+  markup=markup.replace(/<label>Disciplinas<\/label>[\s\S]*?<label>Origem das questões<\/label>/,list+'<label>Origem das questões</label>');
+  return markup;
+};
+
+/* Keep every edital screen's discipline count aligned with its curriculum. */
+allDisc = function(){
+  try{
+    if(typeof catalogActive14==='function' && (active8() || knownId14()==='0')){
+      const modules=catalogActive14()||[];
+      return [...new Set(modules.map(m=>m&&m.d).filter(Boolean))];
+    }
+  }catch(e){console.error('Falha ao listar disciplinas do edital:',e)}
+  return [...new Set(bank().map(q=>q.d).filter(Boolean))];
+};
