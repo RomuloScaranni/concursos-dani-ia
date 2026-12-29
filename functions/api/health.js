@@ -20,6 +20,9 @@ export async function onRequest({ request, env }) {
       return jsonResponse(request, env, {
         serverReady: true,
         geminiReady: false,
+        geminiKeyConfigured: !!key,
+        geminiModelConfigured: !!model,
+        model: model || null,
         rateLimitReady,
         discoveryReady,
         message: !key || !model
@@ -35,20 +38,23 @@ export async function onRequest({ request, env }) {
       );
     } catch {
       return jsonResponse(request, env, {
-        serverReady: true, geminiReady: false, rateLimitReady, discoveryReady,
-        message: "Não foi possível verificar o serviço Gemini neste momento."
+        serverReady: true, geminiReady: false, geminiKeyConfigured: !!key,
+        geminiModelConfigured: !!model, model: model || null, rateLimitReady, discoveryReady,
+        message: "Não foi possível verificar o serviço Gemini neste momento. Confira a conexão externa do Cloudflare."
       }, 503);
     }
     if (!response.ok) {
       return jsonResponse(request, env, {
-        serverReady: true, geminiReady: false, rateLimitReady, discoveryReady,
+        serverReady: true, geminiReady: false, geminiKeyConfigured: !!key,
+        geminiModelConfigured: !!model, model: model || null, rateLimitReady, discoveryReady,
         message: response.status === 429
           ? "A API Gemini está temporariamente limitada. Tente novamente mais tarde."
           : "A chave ou o modelo Gemini precisa ser verificado no Google AI Studio."
       }, response.status === 429 ? 429 : 503);
     }
     return jsonResponse(request, env, {
-      serverReady: true, geminiReady: true, rateLimitReady, discoveryReady,
+      serverReady: true, geminiReady: true, geminiKeyConfigured: true,
+      geminiModelConfigured: true, model, rateLimitReady, discoveryReady,
       provider: "gemini",
       message: "Gemini pronto."
     });

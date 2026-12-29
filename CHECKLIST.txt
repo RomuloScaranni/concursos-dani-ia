@@ -22,3 +22,12 @@ VERSÃO 1.8.0 — VALIDAR CATÁLOGO PETROBRAS
 [ ] Ênfases 1, 4, 5, 6, 7 e 24 exibem conteúdos específicos coerentes.
 [ ] Blocos I, II e III aparecem para as ênfases com roteiro resumido.
 [ ] Gemini aprofunda um tópico e gera questões no bloco escolhido.
+
+
+IA — DIAGNÓSTICO 1.8.1
+- GEMINI_API_KEY cadastrado como Secret (nunca no código)
+- GEMINI_MODEL cadastrado como Variable (sem prefixo models/)
+- D1 concursos-dani-db vinculado com binding DB
+- schema.sql executado: api_rate_limits e api_cache
+- /api/health retorna geminiReady=true e rateLimitReady=true
+- TAVILY_API_KEY configurado para pesquisa de editais (opcional para geração Gemini)

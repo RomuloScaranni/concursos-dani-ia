@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Concursos para Dani</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3f1f7;color:#25243b;font:16px system-ui,sans-serif}header{background:#34235d;color:white;padding:22px 18px}header h1{margin:0;font-size:24px}header small{color:#d9c9fa}main{max-width:850px;margin:auto;padding:18px 16px 100px}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;box-shadow:0 -2px 15px #0001;z-index:5}nav button{background:white;color:#554477;flex:1;max-width:180px;border-radius:0;padding:15px 5px;font-size:13px}nav button.active{background:#e9e0fc;color:#34235d}section,.panel{background:white;border-radius:16px;padding:20px;margin:12px 0;box-shadow:0 3px 14px #3020500b}h2,h3{margin:0 0 12px}p{line-height:1.5}button,.link{border:0;border-radius:10px;background:#6746a5;color:white;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;display:inline-block;text-decoration:none;margin:4px 0}button:disabled{opacity:.45;cursor:default}button.alt,.link.alt{background:#eee8f8;color:#493273}button.danger{background:#9c3247}input,select,textarea{width:100%;padding:12px;border:1px solid #d4cce2;border-radius:9px;background:white;font:inherit;margin:6px 0 12px}input[type=radio]{width:auto;margin:8px}input[type=checkbox]{width:auto;margin:8px}label{font-weight:600;display:block}small,.muted{color:#6c657a}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#f3effa;padding:14px;border-radius:12px}.stat b{font-size:28px;display:block;color:#493273}.bar{height:9px;background:#eae5f0;border-radius:8px;overflow:hidden}.bar i{display:block;background:#7556ba;height:100%}.choice{display:block;width:100%;text-align:left;background:#f5f2fa;color:#302646;margin:8px 0;border:2px solid transparent}.choice.selected{border-color:#6746a5}.choice.correct{background:#d9f3e5;color:#185c3d}.choice.wrong{background:#fbe0e4;color:#922c40}.good{color:#19734b}.bad{color:#a42b42}.tag{background:#eee8f8;color:#503579;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}details{margin:12px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#56358b} .notice{background:#fff4d8;padding:12px;border-radius:10px;color:#694d12} @media(max-width:400px){.grid{gap:7px}section{padding:15px}nav button{font-size:12px}}
-.difficulty{border:2px solid #6746a5;margin:16px 0;padding:14px}.levelcard.activeLevel{background:#6746a5;color:white;outline:2px solid #34235d}.officialLink{display:inline-block;margin:5px 12px 5px 0}.answergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}.answergrid label{background:#f3effa;padding:8px;border-radius:8px}.answergrid select{margin:4px 0}</style></head><body><header><small>VERSÃO 1.8.0 • 24 ÊNFASES PETROBRAS + GEMINI + CLOUDFLARE</small><h1>Concursos para Dani 💜</h1><small>Um passo de cada vez, mais perto da aprovação.</small></header><main id="app"></main><nav id="nav"></nav><script>
+.difficulty{border:2px solid #6746a5;margin:16px 0;padding:14px}.levelcard.activeLevel{background:#6746a5;color:white;outline:2px solid #34235d}.officialLink{display:inline-block;margin:5px 12px 5px 0}.answergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}.answergrid label{background:#f3effa;padding:8px;border-radius:8px}.answergrid select{margin:4px 0}</style></head><body><header><small>VERSÃO 1.8.1 • 24 ÊNFASES + DIAGNÓSTICO GEMINI + CLOUDFLARE</small><h1>Concursos para Dani 💜</h1><small>Um passo de cada vez, mais perto da aprovação.</small></header><main id="app"></main><nav id="nav"></nav><script>
 const seed=[];function q(d,t,p,a,c,e,x){seed.push({id:'b'+(seed.length+1),d,t,p,a,c,e,x,source:'Questão inédita • banco beta',banca:'Genérica'});}
 q('Português','Concordância','Qual frase está de acordo com a norma-padrão?',['Haviam muitos candidatos.','Fazem dois anos que estudo.','Existem muitas vagas.','Houve muitas inscrições foram feitas.'],2,'Existir concorda com o sujeito. Haver no sentido de existir e fazer indicando tempo são impessoais.','Existem três livros; há três livros.');
 q('Português','Crase','Em qual alternativa a crase está correta?',['Vou à escola.','Vou à pé.','Entreguei à ele.','Começou à estudar.'],0,'A crase ocorre na fusão da preposição a com o artigo feminino a.','Vou ao mercado → vou à escola.');
@@ -576,7 +576,7 @@ if(!packs8().some(p=>p.id==='rfb-auditor-fgv-2026')){
 }
 
 
-/* CLOUDFLARE 1.7.0 — Gemini exclusivo, conexão automática e explicação prática */
+/* CLOUDFLARE 1.8.1 — Gemini exclusivo, diagnóstico claro e conexão automática */
 (function(){
   const CF_API15 = {
     generate: "/api/generate",
@@ -648,21 +648,27 @@ if(!packs8().some(p=>p.id==='rfb-auditor-fgv-2026')){
         try { data = await response.json(); }
         catch { throw new Error("O servidor respondeu em formato inesperado."); }
         if(response.ok) return data;
-        const err = new Error(data.error || ("Erro HTTP " + response.status));
+        // /api/health retorna "message"; as demais rotas retornam "error".
+        // Preservar a mensagem do servidor evita esconder falhas de configuração.
+        const err = new Error(data.error || data.message || ("Erro HTTP " + response.status));
         err.status = response.status;
-        if(response.status === 429 || response.status === 400 || response.status === 401 || response.status === 403 || response.status === 413){
+        // Erros de configuração/uso não se resolvem repetindo a mesma chamada.
+        if([400,401,403,404,413,429,503].includes(response.status)){
           throw err;
         }
         lastError = err;
       } catch(e){
-        if(e && [400,401,403,413,429].includes(e.status)) throw e;
+        if(e && [400,401,403,404,413,429,503].includes(e.status)) throw e;
         lastError = e;
       }
       if(attempt < 2) await new Promise(resolve => setTimeout(resolve, 900 * (attempt + 1)));
     }
-    setAiState15("offline","Não foi possível restabelecer a conexão com a IA. Feche e abra o aplicativo novamente para tentar reconectar.");
     aiFailed15 = true;
-    throw new Error("Não foi possível conectar ao Gemini após três tentativas. Feche e abra o aplicativo novamente. Se continuar, o serviço pode estar temporariamente indisponível.");
+    const detail = lastError && lastError.message ? lastError.message : "Falha de rede ou tempo limite.";
+    setAiState15("offline","Falha na conexão com a IA: " + detail);
+    const finalError = new Error(detail);
+    if(lastError && lastError.status) finalError.status = lastError.status;
+    throw finalError;
   }
 
   async function autoConnect15(){
@@ -670,7 +676,11 @@ if(!packs8().some(p=>p.id==='rfb-auditor-fgv-2026')){
     try{
       const result = await fetchJson15(CF_API15.health, null, "GET");
       if(!result || result.geminiReady !== true || result.rateLimitReady !== true){
-        const reason = result?.message || "O servidor ainda não está totalmente configurado.";
+        const missing = [];
+        if(result && result.geminiKeyConfigured === false) missing.push("Secret GEMINI_API_KEY");
+        if(result && result.geminiModelConfigured === false) missing.push("Variable GEMINI_MODEL");
+        if(result && result.rateLimitReady === false) missing.push("binding D1 DB e tabelas do schema.sql");
+        const reason = result?.message || (missing.length ? "Falta configurar: " + missing.join(", ") : "O servidor ainda não está totalmente configurado.");
         throw new Error(reason);
       }
       aiFailed15 = false;

@@ -1,4 +1,4 @@
-# Concursos para Dani — Cloudflare Pages + Gemini automático — versão 1.8.0 — versão 1.8.0
+# Concursos para Dani — Cloudflare Pages + Gemini automático — versão 1.8.1
 
 ## O que esta versão faz
 
@@ -13,6 +13,7 @@
 - Adiciona botão de aprofundamento prático com Gemini nas correções de questões, inclusive no resultado do modo prova. A explicação fica salva no dispositivo para reutilização.
 - Inclui o pacote de estudo Receita Federal — Auditor-Fiscal / FGV como base pré-carregada no index.html, além do JSON separado para backup.
 - Corrige o seletor Petrobras 2021 — Superior: agora lista as **24 ênfases oficiais** do Anexo I.
+- Corrige o diagnóstico da conexão: o aplicativo passa a exibir a mensagem real do servidor (chave Gemini, modelo, D1 ou indisponibilidade), em vez de esconder tudo atrás de um erro genérico.
 - Vincula cada ênfase ao respectivo roteiro de conhecimentos específicos em três blocos, com tópicos resumidos do Anexo III; as ênfases 6 e 7 preservam os roteiros didáticos mais completos já existentes.
 - Permite aprofundar os tópicos resumidos com Gemini e gerar questões específicas por bloco. O conteúdo resumido não substitui a leitura do edital integral.
 
@@ -30,7 +31,7 @@
 
 A pasta `netlify/`, `netlify.toml`, `generate-openai.cjs` e o arquivo antigo `discove.cjs` não fazem parte da nova infraestrutura e devem ser removidos da branch de migração.
 
-## Correção Petrobras 2021 — versão 1.8.0
+## Correção Petrobras 2021 — versão 1.8.1
 
 Na tela **Início → Estudar conteúdo → Concurso que estou estudando**, selecione Petrobras 2021 — Superior. O seletor de ênfase deve apresentar da 1 à 24. As opções 6 e 7 mantêm os roteiros preexistentes; as outras opções abrem três módulos de conhecimentos específicos (Blocos I, II e III), além de Português e Inglês. Os títulos e resumos dos tópicos são uma organização didática resumida do Anexo III; antes de estudar, consulte o PDF oficial e use o Gemini para aprofundar cada tópico.
 
@@ -121,3 +122,19 @@ O ZIP atualiza o projeto web, não compila um APK. Para que o APK receba atualiz
 - O pacote Receita é uma base didática inicial para Auditor-Fiscal/FGV; confira sempre o edital oficial e atualizações normativas.
 - Questões geradas são inéditas e simuladas, não questões oficiais nem previsão garantida da prova.
 - O Cloudflare hospeda e executa o backend; as chamadas Gemini e Tavily continuam sujeitas a cotas e custos próprios.
+
+
+## Diagnóstico rápido da IA — versão 1.8.1
+
+Abra `https://concursos-dani-ia.pages.dev/api/health` depois de configurar. A resposta deve conter:
+- `geminiReady: true`
+- `rateLimitReady: true`
+- `geminiKeyConfigured: true`
+- `geminiModelConfigured: true`
+
+Se `geminiKeyConfigured` for `false`, crie o Secret `GEMINI_API_KEY`.
+Se `geminiModelConfigured` for `false`, crie a Variable `GEMINI_MODEL` com o ID exato do modelo habilitado no Google AI Studio (sem o prefixo `models/`).
+Se `rateLimitReady` for `false`, vincule o banco `concursos-dani-db` ao Pages usando o nome de variável `DB` e confirme que as tabelas `api_rate_limits` e `api_cache` existem.
+`discoveryReady: false` significa que a pesquisa de editais ainda não tem `TAVILY_API_KEY`; isso não impede a geração Gemini, mas impede a pesquisa/extração Tavily.
+
+A chave Gemini deve ser criada/consultada em https://aistudio.google.com/app/apikey e cadastrada diretamente como Secret no Cloudflare. Não a envie por chat, GitHub, HTML ou APK.
