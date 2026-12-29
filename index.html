@@ -299,7 +299,7 @@ const ptInss15=[
 topic14('Acentuação gráfica','Reconheça sílabas tônicas e regras de oxítonas, paroxítonas e proparoxítonas. Todas as proparoxítonas recebem acento; compare café, lápis e médico. Observe ditongos e hiatos.'),
 topic14('Redação oficial','A comunicação oficial privilegia clareza, objetividade, concisão, impessoalidade e padronização. Consulte o Manual de Redação da Presidência da República para espécies documentais, tratamentos e estrutura vigentes.')
 ];
-const catalogOld15=catalogActive14;catalogActive14=function(){let m=catalogOld15();if(active8()||!['0','3'].includes(knownId14()))return m;return m.map(x=>x.d==='Português'?{...x,topics:[x.topics[0],...portuguese15,...(knownId14()==='0'?ptPetro15:ptInss15)]}:x)};
+
 
 // 1.5.0: study by topic, independent mastery, and verified exam blueprints.
 let topicFocus15='',fixQty15=10,layout15=false;
@@ -823,6 +823,16 @@ function profileCatalog18(){
 profile14 = function(){const id=profileId18();return id==='6'?'processos':id==='7'?'dados':id};
 title14 = function(){return active8()?.title || (knownId14()==='0' ? officialSets[0].title+' — Ênfase '+profileId18()+': '+profileName18() : baseName())};
 catalogActive14 = function(){let p=active8();if(p)return p.modules||[];if(knownId14()==='0')return profileCatalog18();if(knownId14())return catalog14(knownId14(),profile14());let all=[...seed,...moduleExtra7,...lessons];return [...new Set(all.map(q=>q.d))].map(d=>({d,topics:[...new Set(all.filter(q=>q.d===d).map(q=>q.t))].map(t=>({t,theory:lessons.find(l=>l.d===d&&l.t===t)?.theory||'Leia os exemplos e explicações autorais do tema.',ref:'Banco geral'}))}))};
+// Aplicar o complemento de Português somente depois de catalogActive14 existir.
+const catalogOld15 = catalogActive14;
+catalogActive14 = function(){
+  const modules = catalogOld15();
+  if (active8() || !['0','3'].includes(knownId14())) return modules;
+  return modules.map(x => x.d === 'Português'
+    ? {...x, topics:[x.topics[0], ...portuguese15, ...(knownId14()==='0' ? ptPetro15 : ptInss15)]}
+    : x);
+};
+
 selectBase = function(v){
   if(aiBusy8)return alert('Aguarde a geração em andamento.');
   db.pack8=''; db.baseId=String(v);
