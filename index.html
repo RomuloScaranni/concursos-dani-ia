@@ -272,6 +272,12 @@ if(db.baseId===undefined&&!db.pack8){db.baseId='0';db.org='Petrobras';db.cargo='
 if(knownId14()==='0'&&!active8()){if(norm8(db.cargo).includes('ciencia de dados'))db.profile14='dados';db.cargo=db.profile14==='dados'?'Ciência de Dados':'Análise de Sistemas — Processos de Negócio'}
 resetSelection14();
 
+// Helper ausente na montagem anterior: cria tópicos didáticos com estrutura compatível
+// com o catálogo de disciplinas. O terceiro argumento registra termos relacionados.
+function topic14(t, theory, aliases=[]) {
+  return { t: String(t), theory: String(theory), ref: 'Roteiro autoral de estudo', aliases: Array.isArray(aliases) ? aliases : [] };
+}
+
 // Refine Portuguese for the two verified historical references; other editions remain starter outlines.
 const portuguese15=[
 topic14('Tipos e gêneros textuais','Identifique finalidade, ambiente de circulação e organização do texto. Um editorial defende uma posição; um relatório registra informações; um manual orienta ações. Tipologia descreve a organização predominante (narração, descrição, exposição, argumentação ou injunção), enquanto gênero descreve usos sociais.'),
