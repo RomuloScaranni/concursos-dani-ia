@@ -17,7 +17,21 @@
 #dani-generation-progress-1103 .dgp-close{border:0;background:#f2eef7;color:#493273;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
 @keyframes dgp-spin-1103{to{transform:rotate(360deg)}}
 @media(max-width:480px){#dani-generation-progress-1103{top:8px;padding:12px}.dgp-foot{font-size:10px}}
-</style></head><body><header><small>VERSÃO 1.10.3</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
+
+/* DANI_LOGIN_1104 — tela inicial com senha simples */
+body.dani-locked{overflow:hidden}
+body.dani-locked>header,body.dani-locked>main,body.dani-locked>nav{visibility:hidden!important;pointer-events:none!important}
+#dani-login-gate-1104{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 15% 10%,#7055a8 0,#34235d 48%,#21163e 100%);font-family:system-ui,sans-serif}
+#dani-login-gate-1104 .dlg-card{width:min(420px,100%);padding:30px 26px;background:#fff;border-radius:22px;box-shadow:0 24px 70px #120a2b66;text-align:center;color:#302646}
+#dani-login-gate-1104 .dlg-mark{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;background:#eee8f8;color:#6746a5;display:grid;place-items:center;font-size:32px}
+#dani-login-gate-1104 h1{margin:0 0 7px;font-size:25px;color:#34235d}
+#dani-login-gate-1104 p{margin:0 0 20px;color:#6c657a;line-height:1.5;font-size:14px}
+#dani-login-gate-1104 label{display:block;text-align:left;font-weight:700;font-size:13px;margin-bottom:5px}
+#dani-login-gate-1104 input{width:100%;padding:14px;border:1px solid #d4cce2;border-radius:11px;font:inherit;margin:0 0 12px;box-sizing:border-box}
+#dani-login-gate-1104 button{width:100%;padding:13px 16px;border:0;border-radius:11px;background:#6746a5;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
+#dani-login-gate-1104 .dlg-error{min-height:20px;margin:11px 0 0;color:#a42b42;font-size:13px;font-weight:600}
+#dani-login-gate-1104 .dlg-foot{margin-top:18px;color:#8a8296;font-size:11px}
+</style></head><body class="dani-locked"><div id="dani-login-gate-1104"><form class="dlg-card" id="dani-login-form-1104"><div class="dlg-mark" aria-hidden="true">💜</div><h1>Concursos da Dani</h1><p>Seu espaço de estudos está esperando por você.<br>Digite sua senha para continuar.</p><label for="dani-login-password-1104">Senha de acesso</label><input id="dani-login-password-1104" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="40" required><button type="submit">Entrar no aplicativo</button><div class="dlg-error" id="dani-login-error-1104" role="alert" aria-live="polite"></div><div class="dlg-foot">Bons estudos! Um passo de cada vez. ✨</div></form></div><header><small>VERSÃO 1.10.4</small><h1>Concursos para Dani 💜</h1><small>(Os sacrifícios do presente... resultarão na sua futura conquista... Desistir não é uma opção pra mim.)</small></header><main id="app"></main><nav id="nav"></nav><script>
 const seed=[];function q(d,t,p,a,c,e,x){seed.push({id:'b'+(seed.length+1),d,t,p,a,c,e,x,source:'Questão inédita • banco beta',banca:'Genérica'});}
 q('Português','Concordância','Qual frase está de acordo com a norma-padrão?',['Haviam muitos candidatos.','Fazem dois anos que estudo.','Existem muitas vagas.','Houve muitas inscrições foram feitas.'],2,'Existir concorda com o sujeito. Haver no sentido de existir e fazer indicando tempo são impessoais.','Existem três livros; há três livros.');
 q('Português','Crase','Em qual alternativa a crase está correta?',['Vou à escola.','Vou à pé.','Entreguei à ele.','Começou à estudar.'],0,'A crase ocorre na fusão da preposição a com o artigo feminino a.','Vou ao mercado → vou à escola.');
@@ -233,7 +247,7 @@ prompt9=function(c,m,e,n,f){return oldPrompt91(c,m,e,n,f)+'\nOBRIGATÓRIO: c é 
 
 // 1.0: discovery and grounded URL reading, independent from question generation.
 let discovery10={sources:[],text:'',data:null,source:''};
-function discoveryPanel10(){return `<section><span class="tag">VERSÃO 1.10.3 • PESQUISA REAL</span><h2>Encontrar editais na internet</h2><p>Pesquise fontes públicas com Tavily (pesquisa independente). Confira os documentos antes de usar.</p><label>Código de acesso à IA (mesmo usado nos simulados)</label><input type="password" autocomplete="off" oninput="aiAccess8=this.value" placeholder="Código privado do servidor"><p class="muted">Não informe a chave Gemini aqui.</p><label>Concurso / instituição</label><input id="searchOrg10" value="${esc(db.org)}"><label>Cargo (opcional para pesquisa; necessário se houver várias opções)</label><input id="searchCargo10" value="${esc(db.cargo)}"><label>Período</label><select id="searchPeriod10"><option value="5">Últimos 5 anos</option><option value="1">Último ano</option><option value="3">Últimos 3 anos</option><option value="todos">Todos disponíveis</option></select><button onclick="search10()">Pesquisar editais, provas e gabaritos</button><p id="discoveryStatus10" role="status"></p><div id="discoveryResults10"></div><label>URL direta do edital PDF ou página oficial</label><input id="url10" type="url" placeholder="https://..."><button onclick="read10()">Ler edital pela IA</button> <button class="alt" onclick="download10()">Abrir / baixar PDF original</button><div id="extract10"></div></section>`}
+function discoveryPanel10(){return `<section><span class="tag">VERSÃO 1.10.4 • PESQUISA REAL</span><h2>Encontrar editais na internet</h2><p>Pesquise fontes públicas com Tavily (pesquisa independente). Confira os documentos antes de usar.</p><label>Código de acesso à IA (mesmo usado nos simulados)</label><input type="password" autocomplete="off" oninput="aiAccess8=this.value" placeholder="Código privado do servidor"><p class="muted">Não informe a chave Gemini aqui.</p><label>Concurso / instituição</label><input id="searchOrg10" value="${esc(db.org)}"><label>Cargo (opcional para pesquisa; necessário se houver várias opções)</label><input id="searchCargo10" value="${esc(db.cargo)}"><label>Período</label><select id="searchPeriod10"><option value="5">Últimos 5 anos</option><option value="1">Último ano</option><option value="3">Últimos 3 anos</option><option value="todos">Todos disponíveis</option></select><button onclick="search10()">Pesquisar editais, provas e gabaritos</button><p id="discoveryStatus10" role="status"></p><div id="discoveryResults10"></div><label>URL direta do edital PDF ou página oficial</label><input id="url10" type="url" placeholder="https://..."><button onclick="read10()">Ler edital pela IA</button> <button class="alt" onclick="download10()">Abrir / baixar PDF original</button><div id="extract10"></div></section>`}
 async function discoveryRequest10(body){if(!aiAccess8)throw Error('Informe o código de acesso acima.');let u=new URL(db.aiEndpoint8||localOrigin9());u.pathname=u.pathname.replace(/\/generate\/?$/,'/discover');if(!u.pathname.endsWith('/discover'))throw Error('Configure o endpoint generate do Netlify.');let r;try{r=await fetch(u.href,{method:'POST',headers:{'Content-Type':'application/json','X-Dani-Access':aiAccess8},body:JSON.stringify(body),signal:AbortSignal.timeout(45000)})}catch(e){throw Error('Falha de rede ou tempo limite na ação '+body.action+': '+e.message)}let text=await r.text(),j;try{j=JSON.parse(text)}catch{throw Error('Servidor discover: HTTP '+r.status+' — resposta não JSON na ação '+body.action+'. Confira o registro da função no Netlify.')}if(!r.ok)throw Error('HTTP '+r.status+' — '+(j.error||'Falha na ação '+body.action));return j}
 function ds10(t){let el=$('discoveryStatus10');if(el)el.textContent=t}
 async function search10(){if(aiBusy8)return;aiBusy8=true;try{ds10('Pesquisando fontes públicas…');let r=await discoveryRequest10({action:'search',org:$('searchOrg10').value,cargo:$('searchCargo10').value,period:$('searchPeriod10').value});discovery10={...r,data:null};if(!$('discoveryResults10'))return;$('discoveryResults10').innerHTML=`<p style="white-space:pre-wrap">${esc(r.text)}</p>${r.entry?`<iframe title="Sugestões de pesquisa Google" sandbox="allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:160px;border:0" srcdoc="${esc(r.entry)}"></iframe>`:''}<h3>Fontes retornadas pelo Tavily</h3>${r.sources.map((s,i)=>`<p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a> <button class="alt" onclick="choose10(${i})">Selecionar link</button></p>`).join('')}<p class="muted">Links podem apontar para páginas de listagem. Se necessário, abra a fonte e copie o endereço direto do PDF.</p>`;ds10(r.sources.length+' fontes encontradas. Confira instituição, cargo e ano.')}catch(e){ds10(e.message)}finally{aiBusy8=false}}
@@ -271,7 +285,7 @@ function showText12(i){let d=archived12[i];if(!d)return;$('archiveText12').value
 function savePdf12(i){let d=archived12[i];if(!d?.pdf)return;let u=URL.createObjectURL(d.pdf),a=document.createElement('a');a.href=u;a.download='documento-concurso.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function interpretDoc12(d){let cargo=$('searchCargo10')?.value||'';if(d.raw.length>180000)throw Error('Documento extenso: copie o trecho do cargo da biblioteca e use a importação manual.');ds10('Interpretando o texto já importado com IA…');let r=await discoveryRequest10({action:'interpret',url:d.url,raw:d.raw,cargo});discovery10.data=r.data;discovery10.source=d.url;let v=r.data;let el=$('extract10');if(!el)return;el.innerHTML=`<h3>Conferir extração do edital</h3><p>${esc(v.note)}</p><label>Instituição</label><input id="exOrg10" value="${esc(v.org)}"><label>Cargo</label><input id="exCargo10" value="${esc(v.cargo)}"><label>Banca</label><input id="exBank10" value="${esc(v.bank)}"><label>Conteúdo programático (confira com o original)</label><textarea rows="12" id="exText10">${esc(v.syllabus)}</textarea><button onclick="makeCourse10()">Criar módulos deste edital</button>`;ds10('Edital lido. Confira a extração antes de gerar os módulos.'+(r.provider?' • '+(r.provider==='groq'?'Groq':r.provider==='openrouter'?'OpenRouter':'Gemini')+(r.fallbackUsed?' assumiu após falha de outra IA.':'.'):''));el.scrollIntoView({block:'start'})}
 async function prepare12(i){if(aiBusy8)return;aiBusy8=true;try{await interpretDoc12(archived12[i])}catch(e){ds10(e.message);alert(e.message)}finally{aiBusy8=false}}
-const oldPanel12=discoveryPanel10;discoveryPanel10=function(){return oldPanel12().replace('VERSÃO 1.10.3 • PESQUISA REAL','VERSÃO 1.10.3 • BIBLIOTECA INTELIGENTE').replace('Pesquise fontes públicas com Tavily (pesquisa independente). Confira os documentos antes de usar.','Pesquise documentos em domínios institucionais conhecidos, selecione e importe em lote. Confira edição e cargo.')+`<section><h2>Biblioteca de documentos importados</h2><p class="muted">Texto e PDFs disponíveis neste navegador. Não sincroniza entre dispositivos.</p><button class="alt" onclick="refreshArchive12()">Atualizar biblioteca</button><div id="archive12"></div><label>Texto do documento selecionado</label><textarea id="archiveText12" rows="8" readonly></textarea></section>`};
+const oldPanel12=discoveryPanel10;discoveryPanel10=function(){return oldPanel12().replace('VERSÃO 1.10.4 • PESQUISA REAL','VERSÃO 1.10.4 • BIBLIOTECA INTELIGENTE').replace('Pesquise fontes públicas com Tavily (pesquisa independente). Confira os documentos antes de usar.','Pesquise documentos em domínios institucionais conhecidos, selecione e importe em lote. Confira edição e cargo.')+`<section><h2>Biblioteca de documentos importados</h2><p class="muted">Texto e PDFs disponíveis neste navegador. Não sincroniza entre dispositivos.</p><button class="alt" onclick="refreshArchive12()">Atualizar biblioteca</button><div id="archive12"></div><label>Texto do documento selecionado</label><textarea id="archiveText12" rows="8" readonly></textarea></section>`};
 const render12=render;render=function(){render12();if($('archive12')){refreshArchive12();if(discovery10.sources?.length){panelResults12();progress121()}}};
 
 // 1.5.0: contextualized generation and practical tutoring
@@ -283,7 +297,7 @@ const profiles13={FGV:'Casos concretos densos, exceções à regra, interpretaç
 const levels13={'Básico':'Um conceito aplicado a um caso breve; opções plausíveis, não triviais.','Intermediário':'Aplicar uma regra a uma situação nova com condições relevantes e erros comuns.','Avançado':'Integrar conceitos, exceções, dados ou múltiplas etapas de raciocínio.','Especialista':'Problema integrado com restrições, casos-limite, trade-offs ou exceções; análise rigorosa.'};
 let refDocs13=[],refChoice13='',refBase13='',variant13=false,fixLevel13='Intermediário',fixFormat13='multi',tutorList13=[];
 const setupOld13=configureV3;
-configureV3=function(){return setupOld13().replace('<h2>Novo simulado</h2>','<h2>Novo simulado</h2><span class="tag">VERSÃO 1.10.3</span>').replace('<label>Modo</label>',`<div class="panel"><h3>Metodologia das questões de IA</h3><label>Tipo de geração</label><select onchange="variant13=this.value==='variant'"><option value="new" ${!variant13?'selected':''}>Inéditas com novos cenários</option><option value="variant" ${variant13?'selected':''}>Variações aprofundadas de questões anteriores</option></select><label>Prova anterior de referência (opcional)</label><select id="ref13" onchange="refChoice13=this.value"><option value="">Perfil da banca selecionada</option></select><p class="muted">Importe provas em Editais e selecione apenas uma prova compatível com cargo e banca. A IA usa trechos para reconhecer metodologia, sem copiar questões.</p><p class="notice" id="note13"></p></div><label>Modo</label>`).replace('Gerar novo simulado com IA','Gerar simulado realista com IA')};
+configureV3=function(){return setupOld13().replace('<h2>Novo simulado</h2>','<h2>Novo simulado</h2><span class="tag">VERSÃO 1.10.4</span>').replace('<label>Modo</label>',`<div class="panel"><h3>Metodologia das questões de IA</h3><label>Tipo de geração</label><select onchange="variant13=this.value==='variant'"><option value="new" ${!variant13?'selected':''}>Inéditas com novos cenários</option><option value="variant" ${variant13?'selected':''}>Variações aprofundadas de questões anteriores</option></select><label>Prova anterior de referência (opcional)</label><select id="ref13" onchange="refChoice13=this.value"><option value="">Perfil da banca selecionada</option></select><p class="muted">Importe provas em Editais e selecione apenas uma prova compatível com cargo e banca. A IA usa trechos para reconhecer metodologia, sem copiar questões.</p><p class="notice" id="note13"></p></div><label>Modo</label>`).replace('Gerar novo simulado com IA','Gerar simulado realista com IA')};
 const availOld13=updateAvailability;
 updateAvailability=function(changed=false){availOld13(changed);let el=$('note13');if(el){let c=readCfg();if(c.banca==='Todas'&&db.banca&&db.banca!=='Todas')c.banca=db.banca;el.textContent='Formato efetivo: '+(tf13(c)?'Certo / Errado':count13(c)+' alternativas — uma correta')+'. Confira o edital. A IA cria novos enunciados; o banco offline não reescreve questões.';}};
 const lessonOld13=lessonPage;
@@ -1122,5 +1136,31 @@ if(knownId14()==='0'){
   };
 })();
 
+
+
+/* DANI_LOGIN_1104 — bloqueio visual de entrada (não substitui autenticação no servidor). */
+(function(){
+  const PASSWORD='Dani0705';
+  const gate=document.getElementById('dani-login-gate-1104');
+  const form=document.getElementById('dani-login-form-1104');
+  const field=document.getElementById('dani-login-password-1104');
+  const error=document.getElementById('dani-login-error-1104');
+  if(!gate||!form||!field)return;
+  let alreadyOpen=false;
+  try{alreadyOpen=sessionStorage.getItem('dani-app-unlocked-1104')==='1'}catch(e){}
+  function unlock(){
+    document.body.classList.remove('dani-locked');
+    gate.remove();
+    try{sessionStorage.setItem('dani-app-unlocked-1104','1')}catch(e){}
+  }
+  if(alreadyOpen){unlock();return}
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    if(field.value===PASSWORD){unlock();return}
+    error.textContent='Senha incorreta. Confira e tente novamente.';
+    field.value='';field.focus();
+  });
+  setTimeout(()=>field.focus(),80);
+})();
 </script></body></html>
 
